@@ -9,64 +9,116 @@ De AI doet per criterium een onderbouwd voorstel met letterlijke citaten. **De d
 > **Status: fase 1 (eerste versie).** Het complete frame werkt, met een *demomodel* in plaats van echte AI.
 > Gemini en Claude zijn al ingebouwd, maar werken pas als er een API-sleutel is (zie onder).
 
-## Starten (eigen laptop, Windows)
+## Starten op je eigen laptop
 
-Je hebt eenmalig nodig: [Python 3.11 of nieuwer](https://www.python.org/downloads/) (vink bij installeren *Add python.exe to PATH* aan) en [Node.js 20 of nieuwer](https://nodejs.org/).
+De tool draait helemaal op je eigen laptop. We raden **Ubuntu via WSL** aan (Linux binnen Windows).
+Windows 11 blokkeert met *Slim app-beheer* namelijk vaak onderdelen van Python
+("Dit bestand is geblokkeerd door een beleid voor toepassingsbeheer"). In WSL heb je daar geen last van,
+en Slim app-beheer kan voor de rest van je laptop gewoon aan blijven.
 
-**Eenmalig installeren.** Open een terminal (Opdrachtprompt) in deze map:
+### Eenmalig: WSL en Ubuntu installeren (± 15 minuten)
 
-```bat
-cd backend
-python -m venv .venv
-.venv\Scripts\activate.bat
+1. Klik met rechts op Start → **Terminal (Admin)** en voer uit: `wsl --install`. Herstart je laptop.
+2. Open **Ubuntu** via het Startmenu en kies een gebruikersnaam en wachtwoord.
+   Opent Ubuntu niet, of staat het niet in het Startmenu? Voer dan in PowerShell `wsl --install -d Ubuntu` uit.
+3. Installeer Python en Node.js in Ubuntu (één regel tegelijk; bij `sudo` vraagt Ubuntu je wachtwoord):
+   ```bash
+   sudo apt update && sudo apt install -y python3-venv python3-pip git
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+   sudo apt install -y nodejs
+   ```
+
+Je zit in Ubuntu als je regel eindigt op `$`, bijvoorbeeld `svend@LAPTOP:~$`. Zie je `PS C:\...>`, dan zit je in PowerShell.
+
+### Eenmalig: de tool installeren
+
+Haal de code op (of kopieer hem uit een Windows-map, zie *Problemen oplossen*):
+
+```bash
+git clone -b fase-1-nakijktool https://github.com/SvennieboyDev/AI_In_Het_Onderwijs.git ~/nakijkassistent
+```
+
+Backend:
+
+```bash
+cd ~/nakijkassistent/backend
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-cd ..\frontend
+```
+
+Frontend:
+
+```bash
+cd ~/nakijkassistent/frontend
 npm install
 ```
 
-**Starten.** Dit doe je met twee terminals:
+Meldt npm dat er een nieuwe versie is? Die melding kun je negeren.
 
-```bat
-:: Terminal 1: backend
-cd backend
-.venv\Scripts\activate.bat
+### Elke keer: starten
+
+Je hebt twee Ubuntu-vensters nodig. Beide moeten open blijven zolang je de tool gebruikt.
+
+**Venster 1, de backend:**
+```bash
+cd ~/nakijkassistent/backend
+source .venv/bin/activate
 uvicorn app.main:app --port 8000
 ```
+Klaar als je `Uvicorn running on http://127.0.0.1:8000` ziet.
 
-```bat
-:: Terminal 2: frontend
-cd frontend
+**Venster 2, de frontend:**
+```bash
+cd ~/nakijkassistent/frontend
 npm run dev
 ```
 
-Open daarna **http://localhost:5173**. Klik op *Voorbeeldtoets laden* om alles te verkennen.
+Open daarna in je gewone browser **http://localhost:5173**. Klik op *Voorbeeldtoets laden* om alles te verkennen.
+Rechtsboven moet een groen bolletje met "Demomodel" staan. Staat er "Backend niet bereikbaar", kijk dan of venster 1 nog draait.
+Stoppen doe je met **Ctrl+C** in beide vensters.
 
-Op macOS/Linux gebruik je `source .venv/bin/activate` in plaats van `.venv\Scripts\activate.bat`.
-Werkt het op een schoollaptop niet ("geblokkeerd door een beleid voor toepassingsbeheer")? Gebruik dan je eigen laptop.
+### Problemen oplossen
+
+- **Plakken werkt niet / je ziet `^[[200~`.** Druk op Ctrl+C en plak met de **rechtermuisknop**.
+  Nog makkelijker: open de app **Terminal** en kies bovenin bij het pijltje **Ubuntu**. Daar werken Ctrl+Shift+C en Ctrl+Shift+V.
+- **Code uit een Windows-map kopiëren in plaats van `git clone`.** Kopieer zonder de mappen `.venv` en `node_modules`;
+  die werken in Linux niet en maken het kopiëren heel traag:
+  ```bash
+  mkdir ~/nakijkassistent
+  tar -C /mnt/c/Users/JOUWNAAM/pad/naar/de/map --exclude=.venv --exclude=node_modules -cf - . | tar -xf - -C ~/nakijkassistent
+  ```
+- **`python3 -m venv` geeft een fout over `ensurepip`.** Voer `sudo apt install -y python3-venv` uit en probeer opnieuw.
+- **Geen nieuwe `$`-regel en geen foutmelding?** Dan is het commando gewoon gelukt; Linux meldt succes meestal niet.
+
+### Zonder WSL, direct in Windows
+
+Werkt alleen als Slim app-beheer niets blokkeert. Gebruik de **Opdrachtprompt** (`cmd`), niet PowerShell:
+`.venv\Scripts\activate.bat` zet de omgeving in PowerShell niet echt aan (gebruik daar `.venv\Scripts\Activate.ps1`).
+Gebruik `python -m venv .venv`, `.venv\Scripts\activate.bat`, `python -m pip install -r requirements.txt` en `python -m uvicorn app.main:app --port 8000`.
+De frontend gaat hetzelfde als hierboven. Je hebt [Python](https://www.python.org/downloads/) en [Node.js](https://nodejs.org/) (LTS) nodig.
 
 ## Een echt AI-model aanzetten
 
-1. Kopieer `backend/.env.voorbeeld` naar `backend/.env`.
-2. Vul `GEMINI_API_KEY` en/of `ANTHROPIC_API_KEY` in. Controleer ook de modelnaam.
-3. Herstart de backend en kies het model bij **Instellingen → AI-modellen**.
+In venster 1 (backend, gestopt met Ctrl+C):
+
+```bash
+cd ~/nakijkassistent/backend
+cp .env.voorbeeld .env
+nano .env
+```
+
+Vul `GEMINI_API_KEY` en/of `ANTHROPIC_API_KEY` in en controleer de modelnaam. Opslaan doe je met Ctrl+O en Enter, afsluiten met Ctrl+X.
+Start de backend opnieuw en kies het model bij **Instellingen → AI-modellen**.
 
 De sleutels staan alleen in de backend en komen nooit in de browser of op GitHub (`.env` staat in `.gitignore`).
 **Let op (AVG):** bij de gratis versie van de Gemini-API mag Google ingestuurde inhoud gebruiken om producten te verbeteren. Gebruik voor echt leerlingwerk een betaald account.
 
 ## Testen
 
-Backend (23 tests, onder andere randgevallen bij bestanden), met de virtuele omgeving actief:
-
-```bat
-cd backend
-python -m pytest
-```
-
-Frontend (12 tests: cijfer, CER, citaten, privacy):
-
-```bat
-cd frontend
-npm test
+```bash
+cd ~/nakijkassistent/backend && source .venv/bin/activate && python -m pytest   # 23 tests
+cd ~/nakijkassistent/frontend && npm test                                       # 12 tests
 ```
 
 ## Hoe het in elkaar zit
