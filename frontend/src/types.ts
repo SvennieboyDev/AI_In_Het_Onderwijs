@@ -25,6 +25,7 @@ export interface Toets {
   opdracht: string
   criteria: Criterium[]
   aangemaaktOp: string
+  laatstGeopend?: string // voor "Verder waar je was" op het dashboard
 }
 
 export interface Pagina {
@@ -115,6 +116,7 @@ export interface Instellingen {
   leesmodel: string
   beoordelingsmodel: string
   namenTonen: boolean
+  menuIngeklapt: boolean
 }
 
 export interface Staat {

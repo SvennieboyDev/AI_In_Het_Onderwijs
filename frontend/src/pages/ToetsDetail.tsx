@@ -1,19 +1,12 @@
 import { ArrowLeft, Download, FileText, Image, Pencil, Play, Sparkles, Trash2, Upload } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import UploadPaneel from '../components/UploadPaneel'
 import { Melding, Menu, StatusLabel, useToast } from '../components/ui'
 import { berekenCijfer, getal, totaalMax } from '../lib/cijfer'
-import { bepaalStatus, maakBeoordeling, maakTranscriptie, type StatusCode } from '../lib/nakijken'
-import { useNaam, useStore } from '../lib/store'
-import type { Inlevering, Toets } from '../types'
-
-const VOLGORDE: StatusCode[] = ['docent', 'controle', 'vaststellen', 'transcriptie', 'beoordelen', 'vastgesteld']
-
-export function linkNaarInlevering(toets: Toets, i: Inlevering) {
-  const code = bepaalStatus(i, toets).code
-  return `/toets/${toets.id}/${code === 'transcriptie' ? 'transcriptie' : 'nakijken'}/${i.id}`
-}
+import { bepaalStatus, linkNaarInlevering, maakBeoordeling, maakTranscriptie, VOLGORDE } from '../lib/nakijken'
+import { useMarkeerGeopend, useNaam, useStore } from '../lib/store'
+import type { Inlevering } from '../types'
 
 function download(naam: string, inhoud: string, type: string) {
   const url = URL.createObjectURL(new Blob(['﻿', inhoud], { type }))
@@ -31,11 +24,13 @@ export default function ToetsDetail() {
   const toast = useToast()
   const toets = toetsen.find((t) => t.id === toetsId)
   const werk = inleveringen.filter((i) => i.toetsId === toetsId)
-  const [uploaden, setUploaden] = useState(werk.length === 0)
+  const [zoekParams] = useSearchParams()
+  const [uploaden, setUploaden] = useState(werk.length === 0 || zoekParams.has('uploaden'))
+  useMarkeerGeopend(toets?.id)
   const [bezig, setBezig] = useState<{ tekst: string; klaar: number; totaal: number } | null>(null)
   const [fouten, setFouten] = useState<string[]>([])
 
-  if (!toets) return <div className="pagina">Deze toets bestaat niet (meer). <Link to="/">Naar toetsen</Link></div>
+  if (!toets) return <div className="pagina">Deze toets bestaat niet (meer). <Link to="/toetsen">Naar toetsen</Link></div>
 
   const metStatus = werk
     .map((i) => ({ i, status: bepaalStatus(i, toets) }))
@@ -87,7 +82,7 @@ export default function ToetsDetail() {
 
   return (
     <div className="pagina">
-      <Link to="/" className="terug">
+      <Link to="/toetsen" className="terug">
         <ArrowLeft size={16} aria-hidden /> Toetsen
       </Link>
       <div className="pagina-kop">
@@ -116,7 +111,7 @@ export default function ToetsDetail() {
                 actie: () => {
                   if (confirm(`"${toets.titel}" en al het werk erbij verwijderen? Dit kan niet ongedaan worden.`)) {
                     verwijderToets(toets.id)
-                    navigeer('/')
+                    navigeer('/toetsen')
                   }
                 },
               },

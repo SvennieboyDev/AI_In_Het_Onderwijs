@@ -74,7 +74,7 @@ export default function ToetsBewerken() {
 
   return (
     <form className="pagina" onSubmit={bewaar} noValidate>
-      <Link to={bestaand ? `/toets/${toets.id}` : '/'} className="terug">
+      <Link to={bestaand ? `/toets/${toets.id}` : '/toetsen'} className="terug">
         <ArrowLeft size={16} aria-hidden /> {bestaand ? toets.titel : 'Toetsen'}
       </Link>
       <div className="pagina-kop">
@@ -184,7 +184,7 @@ export default function ToetsBewerken() {
         <button type="submit" className="knop knop-primair">
           {bestaand ? 'Wijzigingen bewaren' : 'Toets aanmaken'}
         </button>
-        <Link to={bestaand ? `/toets/${toets.id}` : '/'} className="knop knop-stil">
+        <Link to={bestaand ? `/toets/${toets.id}` : '/toetsen'} className="knop knop-stil">
           Annuleren
         </Link>
       </div>

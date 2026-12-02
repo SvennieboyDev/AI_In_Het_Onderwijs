@@ -37,6 +37,23 @@ export function bepaalStatus(i: Inlevering, toets: Toets): Status {
   return { code: 'vaststellen', label: 'Klaar om vast te stellen', toon: 'neutraal' }
 }
 
+/** Volgorde waarin werk aandacht nodig heeft: eerst wat de docent zelf moet doen. */
+export const VOLGORDE: StatusCode[] = ['docent', 'controle', 'vaststellen', 'transcriptie', 'beoordelen', 'vastgesteld']
+
+export function linkNaarInlevering(toets: Toets, i: Inlevering) {
+  const code = bepaalStatus(i, toets).code
+  return `/toets/${toets.id}/${code === 'transcriptie' ? 'transcriptie' : 'nakijken'}/${i.id}`
+}
+
+/** Het eerstvolgende werk dat aandacht nodig heeft in een toets, of null als alles is vastgesteld. */
+export function volgendeWerk(toets: Toets, werk: Inlevering[]): { inlevering: Inlevering; status: Status } | null {
+  const kandidaten = werk
+    .map((inlevering) => ({ inlevering, status: bepaalStatus(inlevering, toets) }))
+    .filter((x) => x.status.code !== 'vastgesteld')
+    .sort((a, b) => VOLGORDE.indexOf(a.status.code) - VOLGORDE.indexOf(b.status.code) || a.inlevering.leerlingcode.localeCompare(b.inlevering.leerlingcode, 'nl', { numeric: true }))
+  return kandidaten[0] ?? null
+}
+
 export async function maakTranscriptie(i: Inlevering, instellingen: Instellingen, vak: string): Promise<Transcriptie> {
   const scans = i.paginas.filter((p) => p.soort === 'afbeelding' && p.afbeeldingId)
   const afbeeldingen = await Promise.all(

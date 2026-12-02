@@ -25,3 +25,14 @@ Voor de schriftelijke onderbouwing en de AI-documentatie. Per beslissing staat w
 | 16 | Grenzen: 25 MB per bestand, 40 pagina's per PDF, scans verkleind tot 2200 px | Houdt de AI-kosten en de snelheid beheersbaar. Een pagina van 40 MB krijgt een melding in gewone taal. | Geen grenzen | Tester |
 | 17 | Cameranamen (IMG_1234, PXL_…) worden **niet** als leerlingcode gebruikt | Anders zou elke telefoonfoto een willekeurige "leerlingcode" krijgen. | Elk getal in de bestandsnaam gebruiken | Tester |
 | 18 | Weergave-instellingen ook in `localStorage` | Het thema staat meteen goed bij het laden, zonder lichte flits. Er gaat ook niets verloren bij direct herladen (bevinding uit de eigen test). | Alleen IndexedDB | Tester, ontwerper |
+
+## Ronde 2: dashboard en menu (2 december 2026)
+
+| # | Beslissing | Waarom | Alternatief dat afviel | Rol |
+|---|---|---|---|---|
+| 19 | **Dashboard als startpagina** met drie onderdelen: *Verder waar je was*, *Te doen* (opgeteld over alle toetsen) en *Andere lopende toetsen*. Op verzoek van het team. | Een docent wil bij openen meteen zien waar hij gebleven was en wat er nog ligt, zonder eerst een toets te kiezen. Elke regel bij *Te doen* gaat direct naar het eerste werk van dat soort. | Een rij grote cijfertegels (rustig oogt anders; tegels zeggen niet wat je moet doen) | Docent, ontwerper |
+| 20 | *Te doen* staat in de volgorde waarin het aandacht vraagt: eerst "zelf beoordelen", dan "voorstel controleren", "vaststellen", "transcriptie" en "AI-voorstel" | Wat alleen de docent kan doen staat bovenaan; wat de AI in één keer kan doen onderaan. | Alfabetisch of per toets | Docent |
+| 21 | **Uitschuifmenu links** (marineblauw), standaard uitgeklapt en inklapbaar tot een icoonbalk van 4rem. Op verzoek van het team. | Meer ruimte bij het nakijken, maar het menu blijft altijd bereikbaar. De keuze wordt per apparaat onthouden; sneltoets `[`. | Het menu helemaal verbergen (dan moet je zoeken naar de knop om het terug te halen) | Ontwerper |
+| 22 | Op een smal scherm (< 760px) begint het menu ingeklapt en schuift het bij uitklappen over de inhoud | Op een tablet of klein scherm zou een vast menu van 15rem te veel ruimte innemen. | Bovenbalk op mobiel (tweede ontwerp om te onderhouden) | Ontwerper |
+| 23 | De toetsenlijst staat nu op `/toetsen`; het menu-item *Toetsen* blijft actief op alle pagina's van een toets | Zo weet de docent altijd in welk deel van de tool hij is. | Alleen actief op de lijst zelf | Ontwerper |
+| 24 | De tool onthoudt per toets wanneer die voor het laatst is geopend | Nodig voor *Verder waar je was*. Het blijft lokaal, net als alle andere gegevens. | De nieuwste toets tonen (klopt niet als je aan een oudere werkt) | Programmeur |

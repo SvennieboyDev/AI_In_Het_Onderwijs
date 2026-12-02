@@ -11,6 +11,7 @@ export const STANDAARD_INSTELLINGEN: Instellingen = {
   leesmodel: 'demo',
   beoordelingsmodel: 'demo',
   namenTonen: true,
+  menuIngeklapt: false,
 }
 
 // Weergave-instellingen ook direct (synchroon) in localStorage: zo staan thema en tekstgrootte
@@ -154,6 +155,14 @@ export function useStore(): Store {
   const store = useContext(StoreContext)
   if (!store) throw new Error('useStore moet binnen StoreProvider gebruikt worden')
   return store
+}
+
+/** Onthoudt wanneer een toets voor het laatst is geopend (voor "Verder waar je was"). */
+export function useMarkeerGeopend(toetsId: string | undefined) {
+  const { wijzigToets } = useStore()
+  useEffect(() => {
+    if (toetsId) wijzigToets(toetsId, { laatstGeopend: new Date().toISOString() })
+  }, [toetsId, wijzigToets])
 }
 
 /** Naam bij een leerlingcode, alleen lokaal. */

@@ -8,7 +8,7 @@ import { LokaleAfbeelding, Melding, useToast } from '../components/ui'
 import { getal } from '../lib/cijfer'
 import { bepaalStatus, maakTranscriptie } from '../lib/nakijken'
 import { useSneltoetsen } from '../lib/sneltoetsen'
-import { useNaam, useStore } from '../lib/store'
+import { useMarkeerGeopend, useNaam, useStore } from '../lib/store'
 import { meetCER, telWoorden, vindOnzeker } from '../lib/tekst'
 
 export default function Transcriptie() {
@@ -19,6 +19,7 @@ export default function Transcriptie() {
   const toast = useToast()
   const toets = toetsen.find((t) => t.id === toetsId)
   const inlevering = inleveringen.find((i) => i.id === inleveringId)
+  useMarkeerGeopend(toets?.id)
   const veld = useRef<HTMLTextAreaElement>(null)
   const achter = useRef<HTMLDivElement>(null)
   const [bezig, setBezig] = useState(false)

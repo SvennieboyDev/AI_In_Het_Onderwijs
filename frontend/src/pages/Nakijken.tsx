@@ -8,7 +8,7 @@ import { LokaleAfbeelding, Melding, StatusLabel, useToast } from '../components/
 import { berekenCijfer, getal, maxPunten } from '../lib/cijfer'
 import { bepaalStatus, heeftScans, maakBeoordeling, werkTekst } from '../lib/nakijken'
 import { useSneltoetsen } from '../lib/sneltoetsen'
-import { useNaam, useStore } from '../lib/store'
+import { useMarkeerGeopend, useNaam, useStore } from '../lib/store'
 import { vindCitaat } from '../lib/tekst'
 import type { Criterium, CriteriumVoorstel, Oordeel, Zekerheid } from '../types'
 
@@ -44,6 +44,7 @@ export default function Nakijken() {
   const toast = useToast()
   const toets = toetsen.find((t) => t.id === toetsId)
   const inlevering = inleveringen.find((i) => i.id === inleveringId)
+  useMarkeerGeopend(toets?.id)
 
   const [actief, setActief] = useState(0)
   const [citaat, setCitaat] = useState<{ tekst: string; teller: number } | null>(null)

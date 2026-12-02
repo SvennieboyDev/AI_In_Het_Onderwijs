@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { ToastProvider } from './components/ui'
 import { StoreProvider, useStore } from './lib/store'
+import Dashboard from './pages/Dashboard'
 import Instellingen from './pages/Instellingen'
 import Leerlingen from './pages/Leerlingen'
 import Nakijken from './pages/Nakijken'
@@ -10,14 +11,15 @@ import ToetsBewerken from './pages/ToetsBewerken'
 import ToetsDetail from './pages/ToetsDetail'
 import Transcriptie from './pages/Transcriptie'
 
-// Navigatie is maximaal twee lagen diep: Toetsen → Toets → (Nakijken | Transcriptie | Opzet)
+// Navigatie is maximaal twee lagen diep: Dashboard/Toetsen → Toets → (Nakijken | Transcriptie | Opzet)
 function Routes_() {
   const { geladen } = useStore()
   if (!geladen) return null
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Overzicht />} />
+        <Route index element={<Dashboard />} />
+        <Route path="toetsen" element={<Overzicht />} />
         <Route path="toets/nieuw" element={<ToetsBewerken />} />
         <Route path="toets/:toetsId" element={<ToetsDetail />} />
         <Route path="toets/:toetsId/opzet" element={<ToetsBewerken />} />
