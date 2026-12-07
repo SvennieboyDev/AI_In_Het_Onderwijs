@@ -1,31 +1,149 @@
-# AI in het Onderwijs — NakijkAssistent
+# NakijkAssistent: AI-nakijktool voor docenten Nederlands
 
-Nakijktool voor Nederlands docenten voor het vak O&amp;O. Dit project heet AI in het
-Onderwijs en verlaagt de werkdruk van Nederlands docenten door het nakijken van
-verslagen sneller en overzichtelijker te maken.
+Meesterproef O&O "AI in het onderwijs" (Helen Parkhurst), Sven Deijkers & Aarif Bah Traoure.
+Opdrachtgever: Marc Vinke.
 
-## Status: prototype
+De docent uploadt de toets, de rubric en het werk van leerlingen (getypt of handgeschreven).
+De AI doet per criterium een onderbouwd voorstel met letterlijke citaten. **De docent beslist** en stelt zelf het cijfer vast.
 
-Dit is een eerste, klikbare prototype om op voort te bouwen. Het bevat:
+> **Status: fase 1 (eerste versie).** Het complete frame werkt, met een *demomodel* in plaats van echte AI.
+> Gemini en Claude zijn al ingebouwd, maar werken pas als er een API-sleutel is (zie onder).
 
-- **Dashboard** — overzicht van openstaand nakijkwerk, voortgang per klas en snelkoppelingen.
-- **Nakijksysteem** — een rubric-gebaseerd beoordelingsscherm met voorbeeldverslagen
-  (nog geen bestandsupload), waarin de docent per criterium scoort, feedback typt en
-  het eindoordeel altijd zelf bepaalt.
-- Geen inlogsysteem — direct te gebruiken.
-- Huisstijl in wit met paars (met gradient).
+## Starten op je eigen laptop
 
-Alle data in dit prototype is voorbeelddata; er is nog geen backend of opslag.
+De tool draait helemaal op je eigen laptop. We raden **Ubuntu via WSL** aan (Linux binnen Windows).
+Windows 11 blokkeert met *Slim app-beheer* namelijk vaak onderdelen van Python
+("Dit bestand is geblokkeerd door een beleid voor toepassingsbeheer"). In WSL heb je daar geen last van,
+en Slim app-beheer kan voor de rest van je laptop gewoon aan blijven.
 
-## Ontwikkelen
+### Eenmalig: WSL en Ubuntu installeren (± 15 minuten)
+
+1. Klik met rechts op Start → **Terminal (Admin)** en voer uit: `wsl --install`. Herstart je laptop.
+2. Open **Ubuntu** via het Startmenu en kies een gebruikersnaam en wachtwoord.
+   Opent Ubuntu niet, of staat het niet in het Startmenu? Voer dan in PowerShell `wsl --install -d Ubuntu` uit.
+3. Installeer Python en Node.js in Ubuntu (één regel tegelijk; bij `sudo` vraagt Ubuntu je wachtwoord):
+   ```bash
+   sudo apt update && sudo apt install -y python3-venv python3-pip git
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+   sudo apt install -y nodejs
+   ```
+
+Je zit in Ubuntu als je regel eindigt op `$`, bijvoorbeeld `svend@LAPTOP:~$`. Zie je `PS C:\...>`, dan zit je in PowerShell.
+
+### Eenmalig: de tool installeren
+
+Haal de code op (of kopieer hem uit een Windows-map, zie *Problemen oplossen*):
 
 ```bash
+git clone -b fase-1-nakijktool https://github.com/SvennieboyDev/AI_In_Het_Onderwijs.git ~/nakijkassistent
+```
+
+Backend:
+
+```bash
+cd ~/nakijkassistent/backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Frontend:
+
+```bash
+cd ~/nakijkassistent/frontend
 npm install
+```
+
+Meldt npm dat er een nieuwe versie is? Die melding kun je negeren.
+
+### Elke keer: starten
+
+Je hebt twee Ubuntu-vensters nodig. Beide moeten open blijven zolang je de tool gebruikt.
+
+**Venster 1, de backend:**
+```bash
+cd ~/nakijkassistent/backend
+source .venv/bin/activate
+uvicorn app.main:app --port 8000
+```
+Klaar als je `Uvicorn running on http://127.0.0.1:8000` ziet.
+
+**Venster 2, de frontend:**
+```bash
+cd ~/nakijkassistent/frontend
 npm run dev
 ```
 
-Bouwen voor productie:
+Open daarna in je gewone browser **http://localhost:5173**. Klik op *Voorbeeldtoets laden* om alles te verkennen.
+Rechtsboven moet een groen bolletje met "Demomodel" staan. Staat er "Backend niet bereikbaar", kijk dan of venster 1 nog draait.
+Stoppen doe je met **Ctrl+C** in beide vensters.
+
+### Problemen oplossen
+
+- **Plakken werkt niet / je ziet `^[[200~`.** Druk op Ctrl+C en plak met de **rechtermuisknop**.
+  Nog makkelijker: open de app **Terminal** en kies bovenin bij het pijltje **Ubuntu**. Daar werken Ctrl+Shift+C en Ctrl+Shift+V.
+- **Code uit een Windows-map kopiëren in plaats van `git clone`.** Kopieer zonder de mappen `.venv` en `node_modules`;
+  die werken in Linux niet en maken het kopiëren heel traag:
+  ```bash
+  mkdir ~/nakijkassistent
+  tar -C /mnt/c/Users/JOUWNAAM/pad/naar/de/map --exclude=.venv --exclude=node_modules -cf - . | tar -xf - -C ~/nakijkassistent
+  ```
+- **`python3 -m venv` geeft een fout over `ensurepip`.** Voer `sudo apt install -y python3-venv` uit en probeer opnieuw.
+- **Geen nieuwe `$`-regel en geen foutmelding?** Dan is het commando gewoon gelukt; Linux meldt succes meestal niet.
+
+### Zonder WSL, direct in Windows
+
+Werkt alleen als Slim app-beheer niets blokkeert. Gebruik de **Opdrachtprompt** (`cmd`), niet PowerShell:
+`.venv\Scripts\activate.bat` zet de omgeving in PowerShell niet echt aan (gebruik daar `.venv\Scripts\Activate.ps1`).
+Gebruik `python -m venv .venv`, `.venv\Scripts\activate.bat`, `python -m pip install -r requirements.txt` en `python -m uvicorn app.main:app --port 8000`.
+De frontend gaat hetzelfde als hierboven. Je hebt [Python](https://www.python.org/downloads/) en [Node.js](https://nodejs.org/) (LTS) nodig.
+
+## Een echt AI-model aanzetten
+
+In venster 1 (backend, gestopt met Ctrl+C):
 
 ```bash
-npm run build
+cd ~/nakijkassistent/backend
+cp .env.voorbeeld .env
+nano .env
 ```
+
+Vul `GEMINI_API_KEY` en/of `ANTHROPIC_API_KEY` in en controleer de modelnaam. Opslaan doe je met Ctrl+O en Enter, afsluiten met Ctrl+X.
+Start de backend opnieuw en kies het model bij **Instellingen → AI-modellen**.
+
+De sleutels staan alleen in de backend en komen nooit in de browser of op GitHub (`.env` staat in `.gitignore`).
+**Let op (AVG):** bij de gratis versie van de Gemini-API mag Google ingestuurde inhoud gebruiken om producten te verbeteren. Gebruik voor echt leerlingwerk een betaald account.
+
+## Testen
+
+```bash
+cd ~/nakijkassistent/backend && source .venv/bin/activate && python -m pytest   # 23 tests
+cd ~/nakijkassistent/frontend && npm test                                       # 12 tests
+```
+
+## Hoe het in elkaar zit
+
+```
+frontend/  React + TypeScript + Vite   alle schermen; gegevens lokaal in de browser (IndexedDB)
+backend/   Python + FastAPI            bestanden verwerken, AI aanroepen, voorstellen controleren
+           app/modellen/               de uitwisselbare AI-modellen
+docs/      beslissingenlog, testopzet voor docenten, testverslagen
+```
+
+**Nakijkstroom:** toets opzetten → werk uploaden → (handschrift) transcriptie controleren → AI-voorstel → docent controleert per criterium → docent stelt cijfer vast → feedback exporteren.
+
+**Privacy:** de backend slaat niets op. Namen staan alleen in de koppeltabel in de browser van de docent. Naar de AI gaan alleen leerlingcodes. Namen die toch in de tekst staan worden `[NAAM]`; e-mail, telefoon, postcode en adres worden er in de backend uitgefilterd. Het naamvak op scans wordt zwart gemaakt voordat de scan wordt opgeslagen.
+
+### Een nieuw model inpluggen (bijv. TrOCR of een beter model)
+
+Elk model is één klasse in `backend/app/modellen/`. Voor een multimodaal taalmodel volstaat `_vraag()`:
+
+```python
+class NieuwModel(Taalmodel):
+    id = "nieuw"; naam = "Nieuw model"; omschrijving = "..."
+    def beschikbaar(self): return True, None
+    async def _vraag(self, prompt, afbeeldingen=None) -> str: ...  # roep het model aan
+```
+
+Een model dat alleen kan lezen (zoals TrOCR) breidt `AIModel` uit, zet `kan_lezen = True` en implementeert `transcribeer()`.
+Voeg het daarna toe aan `ALLE_MODELLEN` in `modellen/__init__.py`. Verder hoeft er niets te veranderen: het model verschijnt vanzelf bij Instellingen.
