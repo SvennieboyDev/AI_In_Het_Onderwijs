@@ -122,13 +122,11 @@ export default function ToetsBewerken() {
                 </option>
               ))}
             </select>
-            <small>{SJABLONEN.find((s) => s.id === toets.soort)?.uitleg}</small>
           </label>
         </div>
         <label className="veld">
           <span>Opdracht</span>
           <textarea rows={3} value={toets.opdracht} onChange={(e) => zet({ opdracht: e.target.value })} placeholder="Plak hier de opdracht of de toetsvraag." />
-          <small>De AI gebruikt de opdracht om te beoordelen of de leerling bij het onderwerp blijft.</small>
         </label>
       </section>
 
@@ -136,7 +134,7 @@ export default function ToetsBewerken() {
         <h2>Rubric en puntenverdeling</h2>
         {beoordeeld && (
           <div style={{ marginBottom: '1rem' }}>
-            <Melding soort="let-op">Er zijn al AI-voorstellen gemaakt. Als je de criteria wijzigt, laat je die voorstellen het best opnieuw maken.</Melding>
+            <Melding soort="let-op">Na het wijzigen van criteria: maak de AI-voorstellen opnieuw.</Melding>
           </div>
         )}
         <div className="tabs" role="tablist">
@@ -153,7 +151,6 @@ export default function ToetsBewerken() {
             <label className="veld">
               <span>Rubric of antwoordmodel</span>
               <textarea rows={8} value={geplakt} onChange={(e) => setGeplakt(e.target.value)} placeholder={'Inhoud (10 punten)\nOpbouw (8 punten)\nTaalverzorging (6 punten)'} />
-              <small>De AI zet de tekst om in criteria met niveaus en punten. Daarna controleer en verbeter je ze zelf.</small>
             </label>
             {omzetten.fout && <Melding soort="fout">{omzetten.fout}</Melding>}
             <div>

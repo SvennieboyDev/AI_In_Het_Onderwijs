@@ -1,9 +1,10 @@
-import { Check, ClipboardList, Keyboard, LayoutDashboard, Moon, PanelLeftClose, PanelLeftOpen, Settings, Sun, Users } from 'lucide-react'
+import { Check, ClipboardList, Keyboard, LayoutDashboard, Moon, PanelLeftClose, PanelLeftOpen, Search, Settings, Sun, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { api, type ModelInfo } from '../lib/api'
 import { useSneltoetsen } from '../lib/sneltoetsen'
 import { useStore } from '../lib/store'
+import Snelzoeken from './Snelzoeken'
 import { Dialoog } from './ui'
 
 export const SNELTOETSEN_HULP: [string, string][] = [
@@ -16,6 +17,7 @@ export const SNELTOETSEN_HULP: [string, string][] = [
   ['Shift + A', 'Alle voorstellen overnemen'],
   ['V', 'Cijfer vaststellen'],
   ['Ctrl + Enter', 'Transcriptie bevestigen'],
+  ['Ctrl + K', 'Snelzoeken'],
   ['[', 'Menu in- of uitklappen'],
   ['?', 'Dit overzicht tonen'],
 ]
@@ -44,6 +46,7 @@ export default function Layout() {
   const smal = useMediaQuery('(max-width: 760px)')
   const [openOpSmal, setOpenOpSmal] = useState(false)
   const [hulp, setHulp] = useState(false)
+  const [zoeken, setZoeken] = useState(false)
   const [modellen, setModellen] = useState<ModelInfo[] | null>(null)
   const [backendFout, setBackendFout] = useState(false)
 
@@ -68,7 +71,7 @@ export default function Layout() {
       .catch(() => setBackendFout(true))
   }, [])
 
-  useSneltoetsen({ '?': () => setHulp(true), '[': wisselMenu })
+  useSneltoetsen({ '?': () => setHulp(true), '[': wisselMenu, 'mod+k': () => setZoeken(true) })
 
   const beoordelaar = modellen?.find((m) => m.id === instellingen.beoordelingsmodel)
   const verbinding = backendFout ? 'Backend niet bereikbaar' : beoordelaar ? beoordelaar.naam.replace(' (geen echte AI)', '') : 'Verbinden…'
@@ -105,6 +108,13 @@ export default function Layout() {
           </button>
         </div>
 
+        <button className="zijmenu-knop zoekknop" onClick={() => setZoeken(true)} title={ingeklapt ? 'Zoeken (Ctrl+K)' : undefined}>
+          <Search size={18} aria-hidden />
+          <span className="label">Zoeken</span>
+          <kbd className="label">Ctrl K</kbd>
+          {ingeklapt && <span className="sr-only">Zoeken</span>}
+        </button>
+
         <nav className="nav" aria-label="Hoofdmenu">
           {items.map(({ naar, label, icoon: Icoon, actief }) => (
             <Link key={naar} to={naar} aria-current={actief ? 'page' : undefined} title={ingeklapt ? label : undefined} aria-label={ingeklapt ? label : undefined}>
@@ -140,6 +150,8 @@ export default function Layout() {
       <main id="inhoud" className="inhoud">
         <Outlet />
       </main>
+
+      <Snelzoeken open={zoeken} onSluit={() => setZoeken(false)} />
 
       <Dialoog open={hulp} onSluit={() => setHulp(false)} titel="Sneltoetsen">
         <div className="sneltoetsen">

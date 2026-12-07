@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { Download, Upload } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Melding, useToast } from '../components/ui'
 import { api, type ModelInfo } from '../lib/api'
+import { leesBackup, maakBackup, zetBackupTerug } from '../lib/backup'
 import { getal, rond } from '../lib/cijfer'
 import { STANDAARD_INSTELLINGEN, useStore } from '../lib/store'
 
@@ -13,7 +15,9 @@ const TEKSTGROOTTES: [number, string][] = [
 const NORM_CER = 0.05 // PvE-eis 3: maximaal 5% verkeerd herkende tekens
 
 export default function Instellingen() {
-  const { instellingen, wijzigInstellingen, toetsen, inleveringen, wisAlleGegevens } = useStore()
+  const store = useStore()
+  const { instellingen, wijzigInstellingen, toetsen, inleveringen, wisAlleGegevens, vervangAlles } = store
+  const backupInvoer = useRef<HTMLInputElement>(null)
   const toast = useToast()
   const [modellen, setModellen] = useState<ModelInfo[] | null>(null)
   const [modelFout, setModelFout] = useState<string>()
@@ -111,7 +115,7 @@ export default function Instellingen() {
           </label>
         </div>
         <p className="zacht klein cijfers">
-          Cijfer = {getal(c.minimum)} + {getal(c.maximum - c.minimum)} × behaald / maximum. Voorbeeld: 21 van 30 punten geeft{' '}
+          Cijfer = {getal(c.minimum)} + {getal(c.maximum - c.minimum)} × behaald / max. Bijvoorbeeld 21 van 30 punten ={' '}
           {getal(rond(c.minimum + (c.maximum - c.minimum) * (21 / 30), c.decimalen), c.decimalen)}.
           {(c.minimum !== STANDAARD_INSTELLINGEN.cijfer.minimum || c.maximum !== STANDAARD_INSTELLINGEN.cijfer.maximum) && (
             <>
@@ -122,7 +126,6 @@ export default function Instellingen() {
             </>
           )}
         </p>
-        <p className="zacht klein">Al vastgestelde cijfers veranderen niet mee.</p>
       </section>
 
       <section className="sectie stapel">
@@ -132,19 +135,14 @@ export default function Instellingen() {
           {modelKeuze('lezen')}
           {modelKeuze('beoordelen')}
         </div>
-        <p className="zacht klein">
-          Modellen zijn uitwisselbaar. Een API-sleutel stel je in de backend in (bestand backend/.env), nooit hier. Zie de README.
-        </p>
+        <p className="zacht klein">API-sleutels staan in backend/.env, nooit hier.</p>
       </section>
 
       <section className="sectie stapel">
         <h2>Handschriftmeting</h2>
-        <p className="zacht klein">
-          Bij elke bevestigde transcriptie vergelijkt de tool de tekst van het model met jouw verbeterde tekst. Dat geeft het percentage
-          verkeerd herkende tekens (CER). De eis is maximaal {getal(NORM_CER * 100)}%.
-        </p>
+        <p className="zacht klein">Leesfouten (CER) van het model, gemeten aan jouw verbeteringen. Eis: maximaal {getal(NORM_CER * 100)}%.</p>
         {metingen.length === 0 ? (
-          <p className="zacht">Nog geen metingen. Laat een leesmodel handschrift lezen en bevestig de transcriptie.</p>
+          <p className="zacht">Nog geen metingen.</p>
         ) : (
           <>
             <Melding soort={totaalCER! <= NORM_CER ? 'goed' : 'let-op'}>
@@ -181,12 +179,49 @@ export default function Instellingen() {
 
       <section className="sectie stapel">
         <h2>Gegevens</h2>
-        <p className="zacht klein">Alle toetsen, leerlingwerk, namen en cijfers staan alleen in deze browser op deze computer.</p>
-        <div>
+        <p className="zacht klein">Alles staat alleen in deze browser. Maak regelmatig een back-up; het bestand bevat namen, dus bewaar het veilig.</p>
+        <div className="rij">
+          <button
+            className="knop"
+            onClick={async () => {
+              const { versie, toetsen: t, inleveringen: i, leerlingen: l, instellingen: ins } = store
+              const blob = await maakBackup({ versie, toetsen: t, inleveringen: i, leerlingen: l, instellingen: ins })
+              const url = URL.createObjectURL(blob)
+              const a = Object.assign(document.createElement('a'), { href: url, download: `nakijkassistent-backup-${new Date().toISOString().slice(0, 10)}.json` })
+              a.click()
+              URL.revokeObjectURL(url)
+              toast('Back-up gedownload')
+            }}
+          >
+            <Download size={18} aria-hidden /> Back-up maken
+          </button>
+          <button className="knop" onClick={() => backupInvoer.current?.click()}>
+            <Upload size={18} aria-hidden /> Back-up terugzetten
+          </button>
+          <input
+            ref={backupInvoer}
+            type="file"
+            accept=".json,application/json"
+            hidden
+            onChange={async (e) => {
+              const bestand = e.target.files?.[0]
+              e.target.value = ''
+              if (!bestand) return
+              try {
+                const backup = await leesBackup(bestand)
+                const n = backup.staat.toetsen.length
+                if (!confirm(`De huidige gegevens vervangen door de back-up (${n} toets${n === 1 ? '' : 'en'})?`)) return
+                vervangAlles(await zetBackupTerug(backup))
+                toast('Back-up teruggezet')
+              } catch (fout) {
+                toast((fout as Error).message, true)
+              }
+            }}
+          />
           <button
             className="knop knop-gevaar"
             onClick={async () => {
-              if (confirm('Alle toetsen, leerlingwerk, namen en cijfers van deze computer verwijderen? Dit kan niet ongedaan worden.')) {
+              if (confirm('Alle gegevens van deze computer verwijderen? Dit kan niet ongedaan worden.')) {
                 await wisAlleGegevens()
                 toast('Alle gegevens zijn verwijderd')
               }

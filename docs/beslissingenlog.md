@@ -36,3 +36,14 @@ Voor de schriftelijke onderbouwing en de AI-documentatie. Per beslissing staat w
 | 22 | Op een smal scherm (< 760px) begint het menu ingeklapt en schuift het bij uitklappen over de inhoud | Op een tablet of klein scherm zou een vast menu van 15rem te veel ruimte innemen. | Bovenbalk op mobiel (tweede ontwerp om te onderhouden) | Ontwerper |
 | 23 | De toetsenlijst staat nu op `/toetsen`; het menu-item *Toetsen* blijft actief op alle pagina's van een toets | Zo weet de docent altijd in welk deel van de tool hij is. | Alleen actief op de lijst zelf | Ontwerper |
 | 24 | De tool onthoudt per toets wanneer die voor het laatst is geopend | Nodig voor *Verder waar je was*. Het blijft lokaal, net als alle andere gegevens. | De nieuwste toets tonen (klopt niet als je aan een oudere werkt) | Programmeur |
+
+## Ronde 3: overzicht en extra functies (7 december 2026)
+
+| # | Beslissing | Waarom | Alternatief dat afviel | Rol |
+|---|---|---|---|---|
+| 25 | **Minder tekst**: uitleg op alle pagina's ingekort; de argumentatie van de AI staat ingeklapt op twee regels (klik = alles lezen) | Het team vond er te veel tekst in beeld. De citaten blijven altijd zichtbaar; de onderbouwing staat één klik verder (eis 2 blijft gelden). | Argumentatie helemaal verbergen | Ontwerper, docent |
+| 26 | **Toetspagina**: kerncijfers (leerlingen, vastgesteld, gemiddelde, % voldoende), filter Alles / Te doen / Klaar, zoeken op code of naam, en een tab *Resultaten* met cijferverdeling en gemiddelde per criterium | De docent ziet in één oogopslag hoe de klas ervoor staat en welk criterium de klas het slechtst maakte. Resultaten staan in een tweede tab (progressive disclosure). | Grafiekbibliotheek (zwaarder; eenvoudige staafjes in CSS volstaan) | Docent |
+| 27 | **Leerlingcode achteraf wijzigen** (potloodje in de tabel), met dezelfde controle die namen als code weigert | Bekend gemis uit het testverslag van fase 1. | Werk verwijderen en opnieuw toevoegen | Docent, AVG |
+| 28 | **Back-up maken en terugzetten** (één JSON-bestand, inclusief scans) | Alle gegevens staan in één browser; zonder back-up is alles weg als browsergegevens worden gewist. Het bestand bevat namen: de tool waarschuwt om het veilig te bewaren. | Opslag in de cloud (botst met lokale opslag, eis 4) | Tester, AVG |
+| 29 | **Snelzoeken (Ctrl+K)** naar toetsen, leerlingwerk, pagina's en acties | Ervaren gebruikers springen direct naar een leerling zonder te klikken (sneltoetsen uit het vooronderzoek). | Alleen een zoekveld per pagina | Ontwerper |
+| 30 | Maximaal twee meldingen (toasts) tegelijk, korter zichtbaar | Bij snel nakijken stapelden meldingen zich op en dekten ze de tabel af (bevinding uit de eigen test). | Alle meldingen tonen | Tester, ontwerper |

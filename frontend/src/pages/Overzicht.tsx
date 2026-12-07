@@ -26,8 +26,7 @@ export default function Overzicht() {
       <div className="pagina-kop">
         <div>
           <h1>Toetsen</h1>
-          <p className="zacht">Kies een toets om werk toe te voegen of verder na te kijken.</p>
-        </div>
+                  </div>
         <Link to="/toets/nieuw" className="knop knop-primair">
           <Plus size={18} aria-hidden /> Nieuwe toets
         </Link>

@@ -38,16 +38,12 @@ export default function Leerlingen() {
       <div className="pagina-kop">
         <div>
           <h1>Leerlingen</h1>
-          <p className="zacht">Koppel leerlingcodes aan namen, zodat jij ziet wie wie is.</p>
+          <p className="zacht">Codes en namen, alleen op deze computer.</p>
         </div>
       </div>
 
       <Melding>
-        <strong>
-          <Lock size={14} aria-hidden /> Blijft op deze computer.
-        </strong>{' '}
-        Deze lijst wordt alleen in deze browser bewaard. Het AI-model krijgt alleen de codes te zien; namen die toch in een tekst staan,
-        worden vóór verzending vervangen door [NAAM].
+        <Lock size={14} aria-hidden /> De AI ziet alleen codes. Namen in een tekst worden [NAAM].
       </Melding>
 
       <section className="sectie">
@@ -59,7 +55,7 @@ export default function Leerlingen() {
           </label>
         </div>
         {leerlingen.length === 0 ? (
-          <p className="zacht">Nog geen leerlingen. Plak hieronder een lijst uit je leerlingvolgsysteem.</p>
+          <p className="zacht">Nog geen leerlingen.</p>
         ) : (
           <table className="tabel">
             <thead>
@@ -109,7 +105,7 @@ export default function Leerlingen() {
           <label className="veld">
             <span>Eén leerling per regel</span>
             <textarea rows={6} value={plak} onChange={(e) => setPlak(e.target.value)} placeholder={'123456;Fenna de Groot\n123457;Daan van Rijn'} />
-            <small>Formaat: leerlingnummer;naam. Alleen een naam mag ook; dan maakt de tool een code.</small>
+            <small>leerlingnummer;naam</small>
           </label>
           <label className="veld" style={{ alignContent: 'start' }}>
             <span>Klas (optioneel)</span>

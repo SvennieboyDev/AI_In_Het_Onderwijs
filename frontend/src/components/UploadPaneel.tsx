@@ -259,10 +259,8 @@ export default function UploadPaneel({ toets, onKlaar }: { toets: Toets; onKlaar
       {klaar.length > 0 && (
         <div className="stapel">
           <div>
-            <h2>Pagina's koppelen aan leerlingen</h2>
-            <p className="zacht klein">
-              Gebruik leerlingnummers of codes, geen namen. Namen koppel je alleen op deze computer, bij Leerlingen.
-            </p>
+            <h2>Koppelen aan leerlingen</h2>
+            <p className="zacht klein">Gebruik codes, geen namen.</p>
           </div>
           {heeftScans && (
             <div className="rij klein">
@@ -335,9 +333,6 @@ export default function UploadPaneel({ toets, onKlaar }: { toets: Toets; onKlaar
             </div>
           ))}
           {fout && <Melding soort="fout">{fout}</Melding>}
-          {heeftScans && afdekken && (
-            <Melding>Het afgedekte deel wordt zwart gemaakt voordat de pagina wordt opgeslagen. Het AI-model ziet het dus nooit.</Melding>
-          )}
           <div className="rij">
             <button className="knop knop-primair" onClick={() => void bevestig()} disabled={bestanden.some((b) => b.status === 'bezig')}>
               {klaar.reduce((n, b) => n + b.codes.length, 0)} leerling(en) toevoegen aan toets

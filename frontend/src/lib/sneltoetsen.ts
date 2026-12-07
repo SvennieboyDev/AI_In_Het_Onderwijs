@@ -22,7 +22,7 @@ export function useSneltoetsen(toetsen: Sneltoetsen, actief = true) {
       const actie = (metShift && ref.current[metShift]) || ref.current[sleutel]
       if (!actie) return
       if (inTekstveld(e.target) && !mod && e.key !== 'Escape') return
-      if (document.querySelector('dialog[open]') && e.key !== '?') return
+      if (document.querySelector('dialog[open]') && e.key !== '?' && !mod) return
       e.preventDefault()
       actie(e)
     }
