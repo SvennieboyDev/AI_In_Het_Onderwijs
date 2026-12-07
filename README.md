@@ -35,7 +35,7 @@ Je zit in Ubuntu als je regel eindigt op `$`, bijvoorbeeld `svend@LAPTOP:~$`. Zi
 Haal de code op (of kopieer hem uit een Windows-map, zie *Problemen oplossen*):
 
 ```bash
-git clone -b fase-1-nakijktool https://github.com/SvennieboyDev/AI_In_Het_Onderwijs.git ~/nakijkassistent
+git clone https://github.com/SvennieboyDev/AI_In_Het_Onderwijs.git ~/nakijkassistent
 ```
 
 Backend:
@@ -55,6 +55,13 @@ npm install
 ```
 
 Meldt npm dat er een nieuwe versie is? Die melding kun je negeren.
+
+### Nieuwe versie ophalen
+
+```bash
+cd ~/nakijkassistent
+git pull origin main
+```
 
 ### Elke keer: starten
 
