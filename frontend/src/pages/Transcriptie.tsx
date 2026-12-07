@@ -165,10 +165,7 @@ export default function Transcriptie() {
                 />
               </div>
               <p className="zacht klein">
-                {telWoorden(t.tekst)} woorden. Gelezen door: {t.model === 'handmatig' ? 'docent (overgetypt)' : t.model}.{' '}
-                {posities.length > 0
-                  ? 'Oranje woorden zijn onzeker; verbeter ze waar nodig. De markering verdwijnt als je het woord aanpast.'
-                  : 'Verbeter alleen leesfouten; spelfouten van de leerling laat je staan.'}
+                {telWoorden(t.tekst)} woorden, gelezen door {t.model === 'handmatig' ? 'docent' : t.model}. Verbeter alleen leesfouten, geen spelfouten.
               </p>
               {t.model !== 'handmatig' && t.origineel && (
                 <button className="knop knop-stil knop-klein" style={{ justifySelf: 'start' }} onClick={() => void laatLezen()} disabled={bezig}>

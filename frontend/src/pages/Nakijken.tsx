@@ -27,6 +27,16 @@ function ZekerheidMeter({ waarde }: { waarde: Zekerheid }) {
   )
 }
 
+/** Argumentatie ingeklapt tot twee regels; klik om alles te lezen (minder tekst in beeld). */
+function Argumentatie({ tekst }: { tekst: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <button className={`argumentatie ${open ? 'open' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} title={open ? 'Inklappen' : 'Lees de volledige onderbouwing'}>
+      {tekst}
+    </button>
+  )
+}
+
 function besluitLabel(o: Oordeel | undefined, v: CriteriumVoorstel | undefined) {
   if (o?.besluit === 'geaccepteerd') return { label: 'Voorstel geaccepteerd', toon: 'goed' as const }
   if (o?.besluit === 'aangepast' && o.niveauId) return { label: v ? 'Aangepast door docent' : 'Beoordeeld door docent', toon: 'goed' as const }
@@ -235,7 +245,7 @@ export default function Nakijken() {
           ) : tekst.trim() ? (
             <div className="papier">{werk}</div>
           ) : (
-            <Melding soort="let-op">Er is nog geen tekst. Controleer eerst de transcriptie.</Melding>
+            <Melding soort="let-op">Nog geen tekst. Controleer eerst de transcriptie.</Melding>
           )}
         </section>
 
@@ -243,7 +253,7 @@ export default function Nakijken() {
         <section aria-label="Beoordeling per criterium">
           {!inlevering.beoordeling && (
             <div className="kader kader-vlak stapel" style={{ marginBottom: '1rem' }}>
-              <p>Er is nog geen AI-voorstel. Laat de AI een voorstel doen of beoordeel zelf door per criterium een niveau te kiezen.</p>
+              <p>Nog geen AI-voorstel. Je kunt ook zelf per criterium een niveau kiezen.</p>
               {fout && <Melding soort="fout">{fout}</Melding>}
               <div>
                 <button className="knop knop-primair" onClick={() => void maakVoorstel()} disabled={bezig || !tekst.trim() || status.code === 'transcriptie'}>
@@ -254,7 +264,7 @@ export default function Nakijken() {
           )}
           {inlevering.beoordeling && inlevering.beoordeling.model === 'demo' && (
             <div style={{ marginBottom: '1rem' }}>
-              <Melding soort="let-op">Dit voorstel komt van het demomodel. Het is geen echte beoordeling; het laat alleen zien hoe de tool werkt.</Melding>
+              <Melding soort="let-op">Demomodel: geen echte beoordeling.</Melding>
             </div>
           )}
           {inlevering.beoordeling && inlevering.beoordeling.waarschuwingen.length > 0 && (
@@ -329,7 +339,7 @@ export default function Nakijken() {
                       })}
                     </div>
                   )}
-                  {v?.argumentatie && <p className="argumentatie">{v.argumentatie}</p>}
+                  {v?.argumentatie && <Argumentatie tekst={v.argumentatie} />}
 
                   {v && (
                     <div className="besluit">
@@ -358,10 +368,9 @@ export default function Nakijken() {
               rows={5}
               value={inlevering.feedback}
               disabled={vastgesteld}
-              placeholder="Schrijf hier feedback, of laat de AI een voorstel doen."
+              placeholder="Feedback voor de leerling"
               onChange={(e) => wijzigInlevering(inlevering.id, { feedback: e.target.value })}
             />
-            <small>Je kunt de feedback vrij aanpassen. Exporteren kan via de toetspagina (Meer).</small>
           </label>
         </section>
       </div>

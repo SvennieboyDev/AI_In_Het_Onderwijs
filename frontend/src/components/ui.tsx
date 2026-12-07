@@ -111,8 +111,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([])
   const toon = useCallback((tekst: string, fout = false) => {
     const id = Date.now() + Math.random()
-    setToasts((t) => [...t, { id, tekst, fout }])
-    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), fout ? 7000 : 3500)
+    setToasts((t) => [...t.slice(-1), { id, tekst, fout }]) // maximaal twee tegelijk, zodat ze niets afdekken
+    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), fout ? 6000 : 2500)
   }, [])
   return (
     <ToastContext.Provider value={toon}>
