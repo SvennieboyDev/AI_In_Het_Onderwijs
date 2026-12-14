@@ -26,7 +26,10 @@ _laad_env_bestand()
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 # Controleer de actuele modelnaam in Google AI Studio; dit is een instelling, geen code.
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-pro")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
+GEMINI_URL = os.environ.get(
+    "GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+)
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")

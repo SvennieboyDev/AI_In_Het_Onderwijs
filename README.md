@@ -105,32 +105,45 @@ Werkt alleen als Slim app-beheer niets blokkeert. Gebruik de **Opdrachtprompt** 
 Gebruik `python -m venv .venv`, `.venv\Scripts\activate.bat`, `python -m pip install -r requirements.txt` en `python -m uvicorn app.main:app --port 8000`.
 De frontend gaat hetzelfde als hierboven. Je hebt [Python](https://www.python.org/downloads/) en [Node.js](https://nodejs.org/) (LTS) nodig.
 
-## Claude koppelen (echte AI)
+## AI koppelen (echte AI)
 
 Zonder koppeling werkt de tool met een *demomodel*: dat leest geen handschrift en beoordeelt niet echt.
+Je kunt Gemini (gratis om te testen) en/of Claude koppelen. De sleutels staan alleen in `backend/.env`, nooit in de browser of op GitHub.
 
-**Let op:** een Claude-abonnement (Pro) geeft geen toegang tot de API. De API is een apart account waarbij je per gebruik betaalt.
+### Gemini, gratis versie (om te testen)
 
-1. **API-sleutel maken.** Log in op de Claude Console (platform.claude.com) met je Claude-account. Voeg bij *Billing* wat tegoed toe (een paar euro is genoeg om te testen) en maak bij *API keys* een sleutel aan. Kopieer hem meteen; je ziet hem maar één keer.
-2. **Sleutel in de backend zetten.** Stop de backend (Ctrl+C) en typ:
+> **Alleen voor tests met je eigen handschrift of verzonnen teksten.** Bij de gratis versie mag Google ingestuurde inhoud gebruiken om zijn producten te verbeteren. Dat mag niet met echt leerlingwerk (AVG). Daarnaast geldt een limiet op het aantal verzoeken per minuut en per dag.
+
+1. **Sleutel maken.** Ga naar aistudio.google.com/apikey en log in met een Google-account (accepteer de voorwaarden). Klik op **Create API key** en kopieer de sleutel. Soms staat er voor nieuwe gebruikers al een sleutel klaar. Voor de gratis versie is geen tegoed nodig.
+2. **Sleutel in de backend zetten.** Stop de backend (Ctrl+C) en typ in Ubuntu:
    ```bash
    cd ~/nakijkassistent/backend
-   cp .env.voorbeeld .env
+   cp -n .env.voorbeeld .env
    nano .env
    ```
-   Zet je sleutel achter `ANTHROPIC_API_KEY=` (plakken met de rechtermuisknop). Opslaan: Ctrl+O en Enter. Afsluiten: Ctrl+X.
+   Zet je sleutel achter `GEMINI_API_KEY=` (plakken met de rechtermuisknop). Laat `GEMINI_MODEL=gemini-3.5-flash` staan. Opslaan: Ctrl+O en Enter. Afsluiten: Ctrl+X.
 3. **Backend opnieuw starten** (`uvicorn app.main:app --port 8000`).
-4. **In de tool:** ga naar *Instellingen → AI-modellen*, klik op *Claude gebruiken voor lezen en beoordelen* en daarna op *Verbinding testen*.
+4. **In de tool:** *Instellingen → AI-modellen → Gemini gebruiken*, en daarna *Verbinding testen*.
 
-Het model staat in `CLAUDE_MODEL` (standaard `claude-sonnet-5-5`). De sleutel staat alleen in de backend en komt nooit in de browser of op GitHub (`.env` staat in `.gitignore`).
+Melding "De limiet van Gemini is bereikt"? Wacht een minuut (of tot de volgende dag) en probeer opnieuw.
+
+### Claude (betaald per gebruik)
+
+Een Claude-abonnement (Pro) geeft geen toegang tot de API. De API is een apart account waarbij je per gebruik betaalt (ongeveer 3 cent per leerling met het standaardmodel).
+
+1. Log in op de Claude Console (platform.claude.com). Voeg bij *Billing* wat tegoed toe en maak bij *API keys* een sleutel aan.
+2. Zet de sleutel in `backend/.env` achter `ANTHROPIC_API_KEY=` (zelfde stappen als bij Gemini).
+3. Herstart de backend en kies bij *Instellingen* voor Claude. Klik op *Verbinding testen*.
+
+### Beide tegelijk
+
+Het **leesmodel** (handschrift overschrijven) en het **beoordelingsmodel** stel je los in bij *Instellingen*. Je kunt dus bijvoorbeeld Gemini laten overschrijven en Claude laten beoordelen. Met de *Handschriftmeting* (CER) zie je welk model jullie handschriften het best leest.
 Leerlingnamen gaan nooit mee: de AI krijgt alleen codes, en namen in de tekst worden `[NAAM]`.
-
-Gemini werkt op dezelfde manier met `GEMINI_API_KEY`. **Let op (AVG):** bij de gratis versie van de Gemini-API mag Google ingestuurde inhoud gebruiken om producten te verbeteren.
 
 ## Testen
 
 ```bash
-cd ~/nakijkassistent/backend && source .venv/bin/activate && python -m pytest   # 34 tests
+cd ~/nakijkassistent/backend && source .venv/bin/activate && python -m pytest   # 38 tests
 cd ~/nakijkassistent/frontend && npm test                                       # 12 tests
 ```
 

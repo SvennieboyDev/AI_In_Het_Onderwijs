@@ -29,7 +29,7 @@ export default function Instellingen() {
       .catch((e: Error) => setModelFout(e.message))
   }, [])
 
-  const claude = modellen?.find((m) => m.id === 'claude')
+  const echte = modellen?.filter((m) => m.id !== 'demo') ?? []
   const [test, setTest] = useState<{ bezig: boolean; ok?: boolean; melding?: string }>({ bezig: false })
   async function testVerbinding() {
     setTest({ bezig: true })
@@ -147,17 +147,23 @@ export default function Instellingen() {
           {modelKeuze('lezen')}
           {modelKeuze('beoordelen')}
         </div>
-        {claude && claude.beschikbaar && (instellingen.leesmodel !== 'claude' || instellingen.beoordelingsmodel !== 'claude') && (
+        {echte.filter((m) => m.beschikbaar).length > 0 && instellingen.leesmodel === 'demo' && instellingen.beoordelingsmodel === 'demo' && (
           <Melding soort="goed">
-            Claude is gekoppeld.{' '}
-            <button className="knop knop-klein" onClick={() => wijzigInstellingen({ leesmodel: 'claude', beoordelingsmodel: 'claude' })}>
-              Claude gebruiken voor lezen en beoordelen
-            </button>
+            <div className="rij" style={{ gap: '0.5rem' }}>
+              Gekoppeld:
+              {echte
+                .filter((m) => m.beschikbaar)
+                .map((m) => (
+                  <button key={m.id} className="knop knop-klein" onClick={() => wijzigInstellingen({ leesmodel: m.id, beoordelingsmodel: m.id })}>
+                    {m.naam.replace(/^(Anthropic|Google) /, '')} gebruiken
+                  </button>
+                ))}
+            </div>
           </Melding>
         )}
-        {claude && !claude.beschikbaar && (
+        {echte.length > 0 && echte.every((m) => !m.beschikbaar) && (
           <Melding>
-            Claude koppelen: maak een API-sleutel aan in de Claude Console en zet die in <code>backend/.env</code>. Herstart daarna de backend. Zie de README.
+            Nog geen AI gekoppeld. Zet een API-sleutel van Gemini (gratis te testen) of Claude in <code>backend/.env</code> en herstart de backend. Zie de README.
           </Melding>
         )}
         <div className="rij">
