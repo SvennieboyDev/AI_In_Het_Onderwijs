@@ -48,6 +48,23 @@ Voor de schriftelijke onderbouwing en de AI-documentatie. Per beslissing staat w
 | 29 | **Snelzoeken (Ctrl+K)** naar toetsen, leerlingwerk, pagina's en acties | Ervaren gebruikers springen direct naar een leerling zonder te klikken (sneltoetsen uit het vooronderzoek). | Alleen een zoekveld per pagina | Ontwerper |
 | 30 | Maximaal twee meldingen (toasts) tegelijk, korter zichtbaar | Bij snel nakijken stapelden meldingen zich op en dekten ze de tabel af (bevinding uit de eigen test). | Alle meldingen tonen | Tester, ontwerper |
 
+## Ronde 4: definitief ontwerp (9 december 2026)
+
+Samengevoegd uit de vier varianten van het ontwerpvoorstel. Het team koos welke onderdelen bleven; Claude werkte ze uit. Ontwerp op het canvas *NakijkAssistent – vier ontwerpvarianten*, pagina *Definitief ontwerp*.
+
+| # | Beslissing | Waarom | Alternatief dat afviel | Rol |
+|---|---|---|---|---|
+| 31 | **Kleuren en indeling van ontwerp A**: marineblauw menu links, witte achtergrond, één accentblauw. *Keuze team.* | Rustige uitstraling; vertrouwde indeling met menu links en het belangrijkste in het midden. | Terracotta (B), petrol (C), donker (D) | Ontwerper |
+| 32 | **Scan en herkende tekst naast elkaar** (uit A), met weergave Scan / Tekst / Naast elkaar. *Keuze team.* | De docent moet kunnen zien of de AI goed heeft overgeschreven: een model kan spelfouten van de leerling stilletjes verbeteren. | Alleen de getranscribeerde tekst (B) | Docent, ontwerper |
+| 33 | **Klikbare citaten** (uit B): een klik op een citaat in de tekst brengt je naar de beoordeling van dat criterium; andersom licht een citaat in de beoordeling de passage in de tekst op. *Keuze team.* | Zo scant de docent de tekst ten minste, in plaats van voorstellen blind over te nemen (eis 1 en 2). | Citaten alleen in het beoordelingspaneel (A, C) | Docent |
+| 34 | **Rubric als matrix** (uit C): criteria als rijen, niveaus als kolommen; het AI-voorstel omlijnd, de keuze van de docent gevuld. *Keuze team.* | Docenten zien in één oogopslag waarvoor punten zijn gegeven. | Losse kaarten per criterium (A, D) | Docent |
+| 35 | **Twee schermen in plaats van één**: (1) *Rubricoverzicht* met alleen de rubric, het totaal en het cijfer; (2) *Criteriumscherm* met de scan en tekst, de citaten, de feedback van de AI (met *waarom niet hoger / lager*) en de niveaukeuze. Een klik op een vakje of criterium in de rubric opent scherm 2; tabbladen en *Volgend criterium* wisselen tussen criteria. *Keuze team.* | Een eerste samengevoegde versie zette alles op één scherm en was daardoor onoverzichtelijk (beoordeling team). Nu heeft elk scherm één taak (progressive disclosure, maximaal twee lagen diep). Herziet #25 voor het criteriumscherm: daar is ruimte, dus de argumentatie staat volledig. | Alles op één scherm | Ontwerper, docent |
+| 36 | Een klik op een vakje in de rubric **opent** het criterium, maar kiest dat niveau nog niet | Een niveau kiezen zonder de tekst en onderbouwing te zien gaat in tegen het idee van #33. De docent kiest op het criteriumscherm. | Klik = niveau direct kiezen | Docent |
+| 37 | **Menu standaard ingeklapt** tot een icoonbalk op de nakijkschermen; uitklappen met de knop of `[`. *Keuze team.* | Geeft ruimte aan tekst en rubric. Wijkt af van #21 (standaard uitgeklapt), alleen voor de nakijkschermen. | Menu altijd uitgeklapt | Ontwerper |
+| 38 | **Geel/oranje voor "Docent moet beoordelen"** (uit C) in de rubricrij, de tabbladen en het beoordelingsvak | Vraagt extra aandacht zonder alarmerend rood (eis 7). | Rood | Ontwerper |
+| 39 | **Geen telefoonversie** ontworpen. *Keuze team.* | Een publicatie voor telefoon is vooralsnog niet gepland; de tool is voor laptop of desktop. | Aparte telefoonweergave | Ontwerper |
+| 40 | Ontwerp D niet overgenomen; de donkere stijl is hooguit inspiratie voor de dark mode | Donker is als standaard minder overzichtelijk, en de feedback kreeg te weinig ruimte. | – | Ontwerper |
+
 ## Ronde 5: definitief ontwerp gebouwd in de tool (14 december 2026)
 
 Uitwerking van ronde 4 (#31-#40) in de echte tool, op basis van het canvas *NakijkAssistent – vier ontwerpvarianten*, pagina *Definitief ontwerp* en *Kleurenpalet*.
