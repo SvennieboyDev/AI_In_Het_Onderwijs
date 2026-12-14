@@ -47,3 +47,16 @@ Voor de schriftelijke onderbouwing en de AI-documentatie. Per beslissing staat w
 | 28 | **Back-up maken en terugzetten** (één JSON-bestand, inclusief scans) | Alle gegevens staan in één browser; zonder back-up is alles weg als browsergegevens worden gewist. Het bestand bevat namen: de tool waarschuwt om het veilig te bewaren. | Opslag in de cloud (botst met lokale opslag, eis 4) | Tester, AVG |
 | 29 | **Snelzoeken (Ctrl+K)** naar toetsen, leerlingwerk, pagina's en acties | Ervaren gebruikers springen direct naar een leerling zonder te klikken (sneltoetsen uit het vooronderzoek). | Alleen een zoekveld per pagina | Ontwerper |
 | 30 | Maximaal twee meldingen (toasts) tegelijk, korter zichtbaar | Bij snel nakijken stapelden meldingen zich op en dekten ze de tabel af (bevinding uit de eigen test). | Alle meldingen tonen | Tester, ontwerper |
+
+## Ronde 5: definitief ontwerp gebouwd in de tool (14 december 2026)
+
+Uitwerking van ronde 4 (#31-#40) in de echte tool, op basis van het canvas *NakijkAssistent – vier ontwerpvarianten*, pagina *Definitief ontwerp* en *Kleurenpalet*.
+
+| # | Beslissing | Waarom | Alternatief dat afviel | Rol |
+|---|---|---|---|---|
+| 41 | **Kleurenpalet exact uit het ontwerp** als ontwerptokens: marineblauw #0B2545, accent #1D6FE0, actief menu #1B3A63, citaat #CFE0FB, AI-vlak #EEF4FE, geel #F2C14E (alleen als vlak, tekst #8A4B00) | Eén bron voor alle kleuren; dark mode is ervan afgeleid met dezelfde hiërarchie. Geel nooit als tekstkleur op wit (contrast 1,7:1). | Oude tokens behouden | Ontwerper |
+| 42 | **Puntenaantal per niveau + eigen punten**: de rubric van de tool heeft één puntenaantal per niveau; met − / + kiest de docent een eigen aantal, het niveau volgt daaruit | Het ontwerp toonde puntenranges (bv. 5–6). Zo kan de docent hetzelfde, zonder dat elke rubric ranges nodig heeft. | Ranges verplicht maken in elke rubric | Docent, programmeur |
+| 43 | **"Waarom niet hoger / lager" als aparte velden** van het AI-model (schema, prompt en demomodel) | Het criteriumscherm toont ze los, zoals in het ontwerp. Eerder zaten ze verstopt in één lap argumentatie. | De argumentatie in stukken knippen op tekst | Programmeur |
+| 44 | Citaten in de tekst zijn **links in de zin**; onzekere woorden krijgen ook binnen een citaat een stippel | Als knop brak een citaat de regel af (bevinding uit de eigen test). Een onzeker woord in een citaat is juist belangrijk om te zien. | Knoppen; onzekere woorden alleen buiten citaten | Ontwerper, tester |
+| 45 | Menu-items blijven *Dashboard, Toetsen, Leerlingen, Instellingen* | Het ontwerp toonde *Overzicht* en *Privacy*; die pagina's bestaan nog niet. De privacy-uitleg staat bij Leerlingen en Instellingen. | Lege pagina's toevoegen | Ontwerper |
+| 46 | Sneltoetsen per scherm: rubric (↑ ↓ Enter, J/K, Shift A, V) en criterium (← →, 1-9, + −, A, X, Esc). Enter in snelzoeken gaat niet meer door naar de pagina eronder | Enter in snelzoeken opende eerst per ongeluk ook een criterium (bevinding uit de eigen test). | – | Tester |

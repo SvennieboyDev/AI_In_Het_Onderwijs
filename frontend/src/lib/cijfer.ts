@@ -9,6 +9,12 @@ export function puntenVanOordeel(c: Criterium, niveauId: string | null | undefin
   return c.niveaus.find((n) => n.id === niveauId)?.punten ?? null
 }
 
+/** Punten van een besluit: het eigen puntenaantal van de docent, anders de punten van het niveau. */
+export function oordeelPunten(c: Criterium, oordeel: { niveauId: string | null; punten?: number } | undefined): number | null {
+  if (!oordeel?.niveauId) return null
+  return oordeel.punten ?? puntenVanOordeel(c, oordeel.niveauId)
+}
+
 export interface Berekening {
   behaald: number
   max: number
@@ -23,7 +29,7 @@ export function berekenCijfer(criteria: Criterium[], inlevering: Inlevering, ins
   let open = 0
   for (const c of criteria) {
     const oordeel = inlevering.oordelen[c.id]
-    const punten = oordeel?.besluit ? puntenVanOordeel(c, oordeel.niveauId) : null
+    const punten = oordeel?.besluit ? oordeelPunten(c, oordeel) : null
     if (punten === null) open++
     else behaald += punten
   }

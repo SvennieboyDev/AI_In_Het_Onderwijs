@@ -16,6 +16,7 @@ export function useSneltoetsen(toetsen: Sneltoetsen, actief = true) {
   useEffect(() => {
     if (!actief) return
     const handler = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return // al afgehandeld, bijvoorbeeld door snelzoeken
       const mod = e.ctrlKey || e.metaKey
       const sleutel = `${mod ? 'mod+' : ''}${e.shiftKey && e.key.length > 1 ? 'shift+' : ''}${e.key.toLowerCase()}`
       const metShift = e.shiftKey && e.key.length === 1 ? `shift+${e.key.toLowerCase()}` : null

@@ -107,6 +107,9 @@ class CriteriumVoorstel(BaseModel):
     punten: float | None = None
     citaten: list[str] = []
     argumentatie: str = ""
+    # Waarom niet het niveau erboven / eronder (los getoond op het criteriumscherm)
+    waaromNietHoger: str | None = None
+    waaromNietLager: str | None = None
     zekerheid: Zekerheid = "laag"
     # Waarom de docent dit criterium zelf moet beoordelen
     reden: str | None = None

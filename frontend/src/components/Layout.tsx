@@ -8,14 +8,15 @@ import Snelzoeken from './Snelzoeken'
 import { Dialoog } from './ui'
 
 export const SNELTOETSEN_HULP: [string, string][] = [
-  ['J of →', 'Volgende leerling'],
-  ['K of ←', 'Vorige leerling'],
-  ['↓ / ↑', 'Volgend / vorig criterium'],
-  ['1 – 9', 'Kies niveau bij het gekozen criterium'],
-  ['A', 'Voorstel accepteren'],
-  ['X', 'Voorstel afwijzen'],
-  ['Shift + A', 'Alle voorstellen overnemen'],
-  ['V', 'Cijfer vaststellen'],
+  ['J / K', 'Volgende / vorige leerling (rubric)'],
+  ['↓ / ↑ en Enter', 'Criterium kiezen en openen (rubric)'],
+  ['Shift + A', 'Alle voorstellen overnemen (rubric)'],
+  ['V', 'Cijfer vaststellen (rubric)'],
+  ['← / →', 'Vorig / volgend criterium'],
+  ['1 – 9', 'Niveau kiezen'],
+  ['+ / −', 'Punt meer / minder'],
+  ['A / X', 'Voorstel accepteren / afwijzen'],
+  ['Esc', 'Terug naar de rubric'],
   ['Ctrl + Enter', 'Transcriptie bevestigen'],
   ['Ctrl + K', 'Snelzoeken'],
   ['[', 'Menu in- of uitklappen'],
@@ -51,8 +52,16 @@ export default function Layout() {
   const [backendFout, setBackendFout] = useState(false)
 
   // Op een breed scherm onthoudt de tool de keuze; op een smal scherm begint het menu altijd ingeklapt
-  const ingeklapt = smal ? !openOpSmal : instellingen.menuIngeklapt
-  const wisselMenu = () => (smal ? setOpenOpSmal((o) => !o) : wijzigInstellingen({ menuIngeklapt: !instellingen.menuIngeklapt }))
+  // Op de nakijkschermen staat het menu standaard ingeklapt, voor ruimte voor tekst en rubric (keuze #37)
+  const opNakijk = /\/nakijken\//.test(locatie.pathname)
+  const [nakijkMenuOpen, setNakijkMenuOpen] = useState(false)
+  const ingeklapt = smal ? !openOpSmal : opNakijk ? !nakijkMenuOpen : instellingen.menuIngeklapt
+  const wisselMenu = () =>
+    smal
+      ? setOpenOpSmal((o) => !o)
+      : opNakijk
+        ? setNakijkMenuOpen((o) => !o)
+        : wijzigInstellingen({ menuIngeklapt: !instellingen.menuIngeklapt })
 
   useEffect(() => setOpenOpSmal(false), [locatie.pathname])
 

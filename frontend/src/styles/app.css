@@ -6,29 +6,38 @@
 @import '@fontsource-variable/source-serif-4';
 
 :root {
+  /* Palet uit het definitieve ontwerp: wit ±75%, marineblauw ±20%, geel ±5% */
   --bg: #ffffff;
   --vlak: #f4f6f9;
   --vlak-2: #e9edf3;
-  --lijn: #dde2ea;
-  --lijn-sterk: #b6c0ce;
-  --tekst: #0f1b30;
-  --tekst-zacht: #536075;
-  --marine: #0a1b3d;
+  --lijn: #e3e7ed;
+  --lijn-sterk: #cbd2dc;
+  --tekst: #1a1f2b;
+  --tekst-zacht: #5b6474;
+  --marine: #0b2545;
+  --marine-actief: #1b3a63;
   --op-marine: #ffffff;
-  --op-marine-zacht: #b8c4da;
-  --primair: #0a1b3d;
-  --primair-hover: #16306a;
+  --op-marine-zacht: #c9d6ea;
+  --primair: #0b2545;
+  --primair-hover: #1b3a63;
   --op-primair: #ffffff;
-  --accent: #1660d0;
-  --accent-zacht: #e7effb;
-  --accent-sterk: #c9dbf7;
-  --goed: #17734a;
+  --accent: #1d6fe0;
+  --accent-hover: #1659b8;
+  --accent-zacht: #eef4fe;
+  --accent-sterk: #cfe0fb;
+  --citaat-lijn: #c9d3e2;
+  --goed: #1e7b4a;
   --goed-zacht: #e5f3eb;
-  --letop: #964c00;
-  --letop-zacht: #fcefdc;
+  /* Geel: alleen als vlak, met donkere tekst erop (geel als tekstkleur haalt het contrast niet) */
+  --geel: #f2c14e;
+  --geel-zacht: #fff4d6;
+  --geel-licht: #fffbef;
+  --letop: #8a4b00;
+  --letop-zacht: #fff4d6;
+  --onzeker: #b45309;
   --fout: #b42318;
   --fout-zacht: #fcebe9;
-  --schaduw: 0 1px 2px rgb(10 27 61 / 0.06), 0 8px 24px rgb(10 27 61 / 0.08);
+  --schaduw: 0 1px 2px rgb(11 37 69 / 0.06), 0 8px 24px rgb(11 37 69 / 0.08);
 
   --font: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
   --font-papier: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
@@ -47,24 +56,31 @@
 
 /* Dark mode: zelfde hiërarchie, gedempte vlakken. 'systeem' wordt in JavaScript omgezet. */
 :root[data-thema='donker'] {
-  --bg: #0c1424;
-  --vlak: #121c2f;
-  --vlak-2: #1a2640;
+  --bg: #0d1626;
+  --vlak: #131e31;
+  --vlak-2: #1b2840;
   --lijn: #26344c;
   --lijn-sterk: #3c4c69;
   --tekst: #e6ebf3;
-  --tekst-zacht: #9eabbf;
-  --marine: #081128;
-  --op-marine-zacht: #8f9fbd;
-  --primair: #2b64cc;
-  --primair-hover: #3a74de;
-  --accent: #78a9f5;
-  --accent-zacht: #172a4b;
-  --accent-sterk: #23406f;
+  --tekst-zacht: #a0adc1;
+  --marine: #081a33;
+  --marine-actief: #1b3a63;
+  --op-marine-zacht: #a9b9d3;
+  --primair: #1d6fe0;
+  --primair-hover: #3b84ea;
+  --accent: #7fb0f7;
+  --accent-hover: #a2c6fa;
+  --accent-zacht: #16294a;
+  --accent-sterk: #24426f;
+  --citaat-lijn: #3c4c69;
   --goed: #56c78f;
   --goed-zacht: #0f2c1e;
-  --letop: #f2a855;
-  --letop-zacht: #33240f;
+  --geel: #f2c14e;
+  --geel-zacht: #3a2e10;
+  --geel-licht: #2a220e;
+  --letop: #f5cd6b;
+  --letop-zacht: #3a2e10;
+  --onzeker: #f2a855;
   --fout: #ff8a80;
   --fout-zacht: #3a1714;
   --schaduw: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
@@ -165,7 +181,7 @@ a {
 }
 .nav svg, .zijmenu-knop svg { flex: none; }
 .nav a:hover, .zijmenu-knop:hover { color: var(--op-marine); background: rgb(255 255 255 / 0.07); }
-.nav a[aria-current='page'] { color: var(--op-marine); background: rgb(255 255 255 / 0.1); }
+.nav a[aria-current='page'] { color: var(--op-marine); background: var(--marine-actief); font-weight: 650; }
 .nav a[aria-current='page']::before {
   content: ''; position: absolute; left: -0.65rem; top: 0.5rem; bottom: 0.5rem; width: 3px;
   border-radius: 0 2px 2px 0; background: var(--op-marine);
@@ -469,7 +485,7 @@ dialog {
 dialog::backdrop { background: rgb(10 27 61 / 0.45); }
 .sneltoetsen { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; font-size: var(--t-s); margin: 1rem 0; }
 
-.toasts { position: fixed; bottom: 6.5rem; right: 1.5rem; display: grid; gap: 0.5rem; justify-items: end; z-index: 50; }
+.toasts { position: fixed; bottom: 1.25rem; right: 1.5rem; display: grid; gap: 0.5rem; justify-items: end; z-index: 50; }
 .toast {
   background: var(--marine); color: var(--op-marine); padding: 0.7rem 1.1rem; border-radius: var(--r);
   box-shadow: var(--schaduw); font-size: var(--t-s); display: flex; gap: 0.6rem; align-items: center;
@@ -598,3 +614,114 @@ dialog.snelzoeken { padding: 0; width: min(560px, 92vw); margin-top: 12vh; overf
 }
 .argumentatie.open { display: block; color: var(--tekst); }
 .argumentatie:hover { color: var(--tekst); }
+
+.knop-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.knop-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+:root[data-thema='donker'] .knop-accent { color: #0d1626; }
+/* "Docent moet beoordelen": geel vlak met donkere tekst */
+.status-let-op { color: var(--letop); }
+.melding-let-op { border-color: var(--geel); background: var(--geel-zacht); }
+
+/* ---------- Nakijken: rubricoverzicht (definitief ontwerp) ---------- */
+
+.nakijkpagina { display: grid; gap: 1.25rem; align-content: start; }
+.nakijkpagina .terug { margin-bottom: -0.5rem; }
+.nakijk-kop { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding: 0; border: 0; margin: 0; }
+.nakijk-kop h1 { font-size: 1.75rem; }
+.kopnaam { font-size: var(--t-l); font-weight: 500; }
+
+.rubric { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--lijn); border-radius: var(--r-groot); overflow: clip; font-size: var(--t-s); line-height: 1.4; }
+.rubric th, .rubric td { border-bottom: 1px solid var(--lijn); border-right: 1px solid var(--lijn); padding: 0; vertical-align: top; text-align: left; }
+.rubric tr > *:last-child { border-right: 0; }
+.rubric thead th { background: var(--vlak); padding: 0.75rem 1rem; font-weight: 650; }
+.rubric-criteriumkop { width: 24%; }
+.rubric tfoot th, .rubric tfoot td { border-bottom: 0; background: var(--vlak); padding: 0.75rem 1rem; }
+.rubric-criterium, .rubric-cel {
+  width: 100%; min-height: 6rem; border: 0; background: var(--bg); color: var(--tekst); text-align: left; font: inherit;
+  padding: 0.9rem 1rem; cursor: pointer; display: grid; align-content: start; gap: 0.2rem;
+}
+.rubric-criterium:hover, .rubric-cel:hover { background: var(--vlak); }
+.rubric-criterium:focus-visible, .rubric-cel:focus-visible { outline-offset: -3px; }
+.rubric-naam { font-weight: 700; font-size: var(--t-m); }
+.rubric-naam .zacht { font-weight: 400; font-size: var(--t-s); }
+.rubric-cel { color: var(--tekst-zacht); }
+.rubric-cel strong { color: var(--tekst); }
+.rubric-cel.ai { background: var(--accent-zacht); color: var(--tekst); box-shadow: inset 0 0 0 2px var(--accent); }
+.rubric-cel.gekozen, .rubric-cel.gekozen:hover { background: var(--primair); color: var(--op-primair); }
+.rubric-cel.gekozen strong { color: var(--op-primair); }
+.ai-label { font-size: var(--t-xs); font-weight: 700; color: var(--accent); margin-top: 0.25rem; }
+tr.docent-moet .rubric-criterium { background: var(--geel-zacht); }
+tr.docent-moet .rubric-cel:not(.gekozen) { background: var(--geel-licht); }
+.rubric-status { font-size: var(--t-xs); font-weight: 650; }
+.toon-goed { color: var(--goed); }
+.toon-let-op { color: var(--letop); }
+.toon-info { color: var(--accent); }
+.toon-neutraal { color: var(--tekst-zacht); }
+
+.cijferblok { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--lijn); border-radius: var(--r-groot); }
+.cijferblok > div:first-child { display: grid; }
+.cijferblok-cijfer { font-weight: 700; font-size: 1.125rem; }
+.knop-omlijnd { border-color: var(--accent); color: var(--accent); }
+.feedbackblok summary { cursor: pointer; font-weight: 600; font-size: var(--t-s); padding: 0.25rem 0; }
+.feedbackblok textarea { margin-top: 0.5rem; }
+.sneltoetsregel kbd { margin: 0 0.1rem; }
+
+/* ---------- Nakijken: criteriumscherm ---------- */
+
+.criteriumtabs { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.criteriumtabs button {
+  min-height: 2.4rem; padding: 0 0.75rem; border-radius: var(--r); font: inherit; font-size: var(--t-s); cursor: pointer;
+  background: var(--bg); color: var(--tekst); border: 1px solid var(--lijn-sterk); display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.criteriumtabs button[aria-selected='true'] { background: var(--primair); border-color: var(--primair); color: var(--op-primair); font-weight: 650; }
+.stip { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; display: inline-block; }
+.stip.toon-let-op { color: var(--geel); }
+.criteriumtabs button[aria-selected='true'] .stip.toon-info { color: #cfe0fb; }
+
+.criteriumscherm { display: grid; grid-template-columns: minmax(0, 1fr) 26.25rem; gap: 1.75rem; align-items: start; }
+@media (max-width: 1100px) { .criteriumscherm { grid-template-columns: 1fr; } }
+.werkbalk { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; gap: 1rem; }
+.werkvlakken { display: grid; gap: 0.9rem; }
+.werkvlakken.beide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.scanvlak { background: var(--vlak); padding: 0.9rem; border-radius: var(--r); display: grid; gap: 0.5rem; align-content: start; }
+.scanvlak img { width: 100%; display: block; background: white; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.tekstvlak { border: 1px solid var(--lijn); border-radius: var(--r); }
+.tekstvlak-kop { display: flex; gap: 0.75rem; align-items: baseline; justify-content: space-between; padding: 0.6rem 1rem; border-bottom: 1px solid var(--lijn); }
+.tekstvlak-kop a { white-space: nowrap; }
+.tekstvlak .papier { padding: 0.9rem 1rem; max-width: none; line-height: 1.8; font-size: 1rem; }
+.onzeker-woord { border-bottom: 2px dotted var(--onzeker); }
+.tekstcitaat {
+  color: inherit; text-decoration: none; padding: 1px 0; cursor: pointer;
+  border-bottom: 2px solid var(--citaat-lijn); border-radius: 2px;
+}
+.tekstcitaat:hover { border-bottom-color: var(--accent); }
+.tekstcitaat.dit { background: var(--accent-sterk); border-bottom-color: var(--accent); }
+.tekstcitaat.actief { outline: 2px solid var(--primair); animation: oplichten 0.9s ease-out; }
+
+.beoordelingsvak { border: 1px solid var(--lijn); border-radius: var(--r-groot); padding: 1.25rem 1.4rem; display: grid; gap: 1rem; background: var(--bg); position: sticky; top: 1rem; }
+.beoordelingsvak.docent-moet { border-color: var(--geel); background: var(--geel-licht); }
+.beoordelingsvak h2 { font-size: 1.125rem; }
+.niveaukeuze { display: grid; gap: 0.4rem; }
+.niveaukeuze button {
+  min-height: 3.25rem; border-radius: var(--r); font: inherit; font-size: var(--t-xs); font-weight: 650; line-height: 1.3; cursor: pointer;
+  background: var(--bg); color: var(--tekst); border: 1px solid var(--lijn-sterk); display: grid; place-content: center; gap: 0.1rem; padding: 0.3rem;
+}
+.niveaukeuze button span { font-weight: 400; }
+.niveaukeuze button.ai { background: var(--accent-zacht); border: 2px solid var(--accent); }
+.niveaukeuze button.gekozen { background: var(--primair); border-color: var(--primair); color: var(--op-primair); }
+.niveaukeuze button:disabled { cursor: not-allowed; }
+.docent-uitleg { color: var(--letop); font-size: var(--t-s); line-height: 1.5; }
+.vakkop { font-size: var(--t-xs); font-weight: 650; color: var(--tekst-zacht); }
+.citaatknop {
+  text-align: left; padding: 0.5rem 0.75rem; border: 1px solid var(--lijn-sterk); background: var(--accent-zacht); border-radius: var(--r);
+  font-family: var(--font-papier); font-size: var(--t-s); color: var(--tekst); cursor: pointer; line-height: 1.5;
+}
+.citaatknop.actief { border-color: var(--primair); box-shadow: 0 0 0 1px var(--primair); }
+.waarom { color: var(--tekst-zacht); line-height: 1.5; }
+.waarom strong { color: var(--tekst); }
+.puntenstepper { display: flex; align-items: center; gap: 0.5rem; border-top: 1px solid var(--lijn); padding-top: 0.9rem; }
+.puntenstepper .punten { font-size: 1.25rem; font-weight: 700; min-width: 4.5rem; text-align: center; }
+.knop-icoon.omrand { border: 1px solid var(--lijn-sterk); background: var(--bg); color: var(--tekst); }
+.volgend { justify-self: end; }
+
+.rubric .rechts { text-align: right; }

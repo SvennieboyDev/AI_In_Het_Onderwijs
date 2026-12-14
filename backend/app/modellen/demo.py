@@ -90,13 +90,9 @@ class DemoModel(AIModel):
             lager = niveaus[index - 1].label if index > 0 else None
 
             argument = (
-                f"DEMOVOORSTEL, geen echte beoordeling. Niveau '{niveau.label}' gekozen omdat de tekst "
+                f"Demovoorstel, geen echte beoordeling. '{niveau.label}' omdat de tekst "
                 f"{treffers} signaalwoord(en) voor '{criterium.naam}' bevat."
             )
-            if hoger:
-                argument += f" Niet '{hoger}', omdat het demomodel de diepgang niet kan inschatten."
-            if lager:
-                argument += f" Niet '{lager}', omdat er wel relevante passages zijn gevonden."
             voorstellen.append(
                 CriteriumVoorstel(
                     criteriumId=criterium.id,
@@ -104,6 +100,8 @@ class DemoModel(AIModel):
                     niveauId=niveau.id,
                     citaten=citaten,
                     argumentatie=argument,
+                    waaromNietHoger=f"Niet '{hoger}': het demomodel kan de diepgang niet inschatten." if hoger else None,
+                    waaromNietLager=f"Niet '{lager}': er zijn wel relevante passages gevonden." if lager else None,
                     zekerheid="laag",
                 )
             )

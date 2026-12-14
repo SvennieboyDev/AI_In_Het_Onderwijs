@@ -90,7 +90,12 @@ export default function Snelzoeken({ open, onSluit }: { open: boolean; onSluit: 
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') (e.preventDefault(), setActief((a) => Math.min(resultaten.length - 1, a + 1)))
             if (e.key === 'ArrowUp') (e.preventDefault(), setActief((a) => Math.max(0, a - 1)))
-            if (e.key === 'Enter') kies(resultaten[actief])
+            if (e.key === 'Enter') {
+              // Niet laten doorgaan naar de sneltoetsen van de pagina eronder
+              e.preventDefault()
+              e.stopPropagation()
+              kies(resultaten[actief])
+            }
           }}
         />
         <kbd>Esc</kbd>

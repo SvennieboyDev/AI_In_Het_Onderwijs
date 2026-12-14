@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { ToastProvider } from './components/ui'
 import { StoreProvider, useStore } from './lib/store'
+import Criterium from './pages/Criterium'
 import Dashboard from './pages/Dashboard'
 import Instellingen from './pages/Instellingen'
 import Leerlingen from './pages/Leerlingen'
@@ -24,6 +25,7 @@ function Routes_() {
         <Route path="toets/:toetsId" element={<ToetsDetail />} />
         <Route path="toets/:toetsId/opzet" element={<ToetsBewerken />} />
         <Route path="toets/:toetsId/nakijken/:inleveringId" element={<Nakijken />} />
+        <Route path="toets/:toetsId/nakijken/:inleveringId/:criteriumId" element={<Criterium />} />
         <Route path="toets/:toetsId/transcriptie/:inleveringId" element={<Transcriptie />} />
         <Route path="leerlingen" element={<Leerlingen />} />
         <Route path="instellingen" element={<Instellingen />} />

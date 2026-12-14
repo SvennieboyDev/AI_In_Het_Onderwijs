@@ -55,8 +55,9 @@ die in de tekst van de leerling staan):
 Regels per criterium:
 - "citaten": 1 tot 3 LETTERLIJKE fragmenten uit het werk (exact gekopieerd, maximaal 25 woorden elk)
   die je keuze onderbouwen. Parafraseer niet: citaten worden automatisch gecontroleerd.
-- "argumentatie": 2 tot 4 zinnen. Leg uit waarom DIT niveau past, waarom niet het niveau erboven
-  en waarom niet het niveau eronder.
+- "argumentatie": 1 tot 3 zinnen: waarom DIT niveau past.
+- "waaromNietHoger": 1 zin: waarom niet het niveau erboven (null bij het hoogste niveau).
+- "waaromNietLager": 1 zin: waarom niet het niveau eronder (null bij het laagste niveau).
 - "zekerheid": "hoog", "middel" of "laag".
 - Kun je een criterium niet betrouwbaar beoordelen (tekst onleesbaar of te kort, onderwerp ontbreekt,
   informatie staat niet in het werk)? Zet dan "status": "docent-moet-beoordelen", "niveauId": null en
@@ -67,7 +68,7 @@ Regels per criterium:
 
 Antwoord uitsluitend met JSON:
 {{"criteria": [{{"criteriumId": "...", "status": "voorstel", "niveauId": "...", "citaten": ["..."],
-  "argumentatie": "...", "zekerheid": "middel", "reden": null}}],
+  "argumentatie": "...", "waaromNietHoger": "...", "waaromNietLager": "...", "zekerheid": "middel", "reden": null}}],
  "feedback": "..."}}"""
 
 

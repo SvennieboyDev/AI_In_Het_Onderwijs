@@ -62,6 +62,8 @@ export interface CriteriumVoorstel {
   punten: number | null
   citaten: string[]
   argumentatie: string
+  waaromNietHoger?: string | null
+  waaromNietLager?: string | null
   zekerheid: Zekerheid
   reden?: string | null
 }
@@ -79,6 +81,7 @@ export type Besluit = 'geaccepteerd' | 'aangepast' | 'afgewezen'
 // Het besluit van de docent per criterium. Alleen dit telt voor het cijfer.
 export interface Oordeel {
   niveauId: string | null
+  punten?: number // eigen puntenaantal van de docent (anders de punten van het niveau)
   besluit: Besluit | null
   notitie?: string
 }
