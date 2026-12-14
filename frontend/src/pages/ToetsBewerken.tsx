@@ -1,9 +1,10 @@
-import { ArrowLeft, Wand2 } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { ArrowLeft, FileUp, Wand2 } from 'lucide-react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import RubricEditor, { valideerRubric } from '../components/RubricEditor'
 import { Melding, useToast } from '../components/ui'
 import { api } from '../lib/api'
+import { BESTANDSTYPEN, bestandNaarTekst, leesBestand } from '../lib/bestandLezen'
 import { maakId } from '../lib/id'
 import { criteriaUitSjabloon, SJABLONEN, VAKKEN } from '../lib/sjablonen'
 import { useStore } from '../lib/store'
@@ -33,6 +34,9 @@ export default function ToetsBewerken() {
   const [geplakt, setGeplakt] = useState('')
   const [omzetten, setOmzetten] = useState<{ bezig: boolean; waarschuwingen: string[]; fout?: string }>({ bezig: false, waarschuwingen: [] })
   const [fouten, setFouten] = useState<string[]>([])
+  const [opdrachtStatus, setOpdrachtStatus] = useState<{ bezig: boolean; fout?: string }>({ bezig: false })
+  const opdrachtInvoer = useRef<HTMLInputElement>(null)
+  const rubricInvoer = useRef<HTMLInputElement>(null)
 
   if (toetsId && !bestaand) return <div className="pagina">Deze toets bestaat niet (meer).</div>
   const beoordeeld = inleveringen.some((i) => i.toetsId === toets.id && i.beoordeling)
@@ -44,10 +48,14 @@ export default function ToetsBewerken() {
     zet({ soort: id, criteria: criteriaUitSjabloon(id) })
   }
 
-  async function zetOm() {
+  async function zetOm(tekst = geplakt, afbeeldingen: string[] = []) {
     setOmzetten({ bezig: true, waarschuwingen: [] })
     try {
-      const r = await api.rubric({ model: instellingen.beoordelingsmodel, vak: toets.vak, tekst: geplakt })
+      const r = await api.rubric({ model: instellingen.beoordelingsmodel, vak: toets.vak, tekst, afbeeldingen })
+      if (r.criteria.length === 0) {
+        setOmzetten({ bezig: false, waarschuwingen: [], fout: r.waarschuwingen.join(' ') || 'Er zijn geen criteria herkend.' })
+        return
+      }
       const criteria = r.criteria.map((c) => ({ ...c, id: maakId('c'), niveaus: c.niveaus.map((n) => ({ ...n, id: maakId('n') })) }))
       zet({ criteria, soort: 'leeg' })
       setOmzetten({ bezig: false, waarschuwingen: r.waarschuwingen })
@@ -55,6 +63,31 @@ export default function ToetsBewerken() {
       toast(`${criteria.length} criteria herkend. Controleer ze hieronder.`)
     } catch (e) {
       setOmzetten({ bezig: false, waarschuwingen: [], fout: (e as Error).message })
+    }
+  }
+
+  // Rubric als bestand: getypte tekst gaat in het tekstvak, foto's en scans gaan direct naar de AI
+  async function rubricBestand(bestand: File) {
+    setOmzetten({ bezig: true, waarschuwingen: [] })
+    try {
+      const gelezen = await leesBestand(bestand)
+      if (gelezen.tekst) setGeplakt(gelezen.tekst)
+      await zetOm(gelezen.tekst, gelezen.afbeeldingen)
+    } catch (e) {
+      setOmzetten({ bezig: false, waarschuwingen: [], fout: (e as Error).message })
+    }
+  }
+
+  // Opdracht als bestand: tekst wordt ingevuld, een foto of scan laat het leesmodel overschrijven
+  async function opdrachtBestand(bestand: File) {
+    setOpdrachtStatus({ bezig: true })
+    try {
+      const tekst = await bestandNaarTekst(bestand, instellingen.leesmodel, toets.vak)
+      zet({ opdracht: toets.opdracht.trim() ? `${toets.opdracht.trim()}\n\n${tekst}` : tekst })
+      setOpdrachtStatus({ bezig: false })
+      toast('Opdracht ingelezen. Controleer de tekst.')
+    } catch (e) {
+      setOpdrachtStatus({ bezig: false, fout: (e as Error).message })
     }
   }
 
@@ -125,9 +158,27 @@ export default function ToetsBewerken() {
           </label>
         </div>
         <label className="veld">
-          <span>Opdracht</span>
-          <textarea rows={3} value={toets.opdracht} onChange={(e) => zet({ opdracht: e.target.value })} placeholder="Plak hier de opdracht of de toetsvraag." />
+          <span className="rij" style={{ justifyContent: 'space-between' }}>
+            Opdracht of toetsvragen
+            <button type="button" className="knop knop-stil knop-klein" onClick={() => opdrachtInvoer.current?.click()} disabled={opdrachtStatus.bezig}>
+              <FileUp size={16} aria-hidden /> {opdrachtStatus.bezig ? 'Bezig met lezen…' : 'Uit bestand'}
+            </button>
+          </span>
+          <textarea rows={5} value={toets.opdracht} onChange={(e) => zet({ opdracht: e.target.value })} placeholder="Plak de opdracht of toetsvragen, of kies een bestand (PDF, Word, foto)." />
+          <small>De AI ziet deze tekst bij het beoordelen.</small>
         </label>
+        <input
+          ref={opdrachtInvoer}
+          type="file"
+          hidden
+          accept={BESTANDSTYPEN}
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            e.target.value = ''
+            if (f) void opdrachtBestand(f)
+          }}
+        />
+        {opdrachtStatus.fout && <Melding soort="fout">{opdrachtStatus.fout}</Melding>}
       </section>
 
       <section className="sectie">
@@ -142,19 +193,47 @@ export default function ToetsBewerken() {
             Criteria
           </button>
           <button type="button" role="tab" aria-selected={tab === 'plakken'} onClick={() => setTab('plakken')}>
-            Eigen rubric plakken
+            Rubric uit bestand of tekst
           </button>
         </div>
 
         {tab === 'plakken' ? (
           <div className="stapel">
+            <div
+              className="sleepvak sleepvak-klein"
+              role="button"
+              tabIndex={0}
+              onClick={() => rubricInvoer.current?.click()}
+              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), rubricInvoer.current?.click())}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault()
+                const f = e.dataTransfer.files[0]
+                if (f) void rubricBestand(f)
+              }}
+            >
+              <FileUp size={22} aria-hidden />
+              <strong>{omzetten.bezig ? 'Bezig met omzetten…' : 'Sleep je rubric hierheen of klik om te kiezen'}</strong>
+              <span className="zacht klein">PDF, Word, tekst of een foto. De AI maakt er criteria met punten van.</span>
+            </div>
+            <input
+              ref={rubricInvoer}
+              type="file"
+              hidden
+              accept={BESTANDSTYPEN}
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                e.target.value = ''
+                if (f) void rubricBestand(f)
+              }}
+            />
             <label className="veld">
-              <span>Rubric of antwoordmodel</span>
+              <span>Of plak de rubric als tekst</span>
               <textarea rows={8} value={geplakt} onChange={(e) => setGeplakt(e.target.value)} placeholder={'Inhoud (10 punten)\nOpbouw (8 punten)\nTaalverzorging (6 punten)'} />
             </label>
             {omzetten.fout && <Melding soort="fout">{omzetten.fout}</Melding>}
             <div>
-              <button type="button" className="knop knop-primair" disabled={!geplakt.trim() || omzetten.bezig} onClick={zetOm}>
+              <button type="button" className="knop knop-primair" disabled={!geplakt.trim() || omzetten.bezig} onClick={() => void zetOm()}>
                 <Wand2 size={18} aria-hidden /> {omzetten.bezig ? 'Bezig met omzetten…' : 'Omzetten naar criteria'}
               </button>
             </div>

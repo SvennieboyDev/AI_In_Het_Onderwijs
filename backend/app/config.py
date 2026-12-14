@@ -30,6 +30,8 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-pro")
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
+# Alleen aanpassen voor tests (nep-API) of een proxy
+ANTHROPIC_URL = os.environ.get("ANTHROPIC_URL", "https://api.anthropic.com/v1/messages")
 
 # Grenzen voor uploads (in gewone taal teruggemeld aan de docent)
 MAX_BESTAND_MB = int(os.environ.get("MAX_BESTAND_MB", "25"))

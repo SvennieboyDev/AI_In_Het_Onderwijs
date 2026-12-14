@@ -57,8 +57,10 @@ export const api = {
   transcribeer: (body: { model: string; vak: string; afbeeldingen: string[] }) =>
     verzoek<{ model: string; leesbaar: boolean; tekst: string; opmerking: string | null }>('/transcribeer', json(body)),
 
-  rubric: (body: { model: string; vak: string; tekst: string }) =>
+  rubric: (body: { model: string; vak: string; tekst: string; afbeeldingen?: string[] }) =>
     verzoek<{ model: string; criteria: Criterium[]; waarschuwingen: string[] }>('/rubric', json(body)),
+
+  verbinding: (model: string) => verzoek<{ ok: boolean; melding: string }>('/verbinding', json({ model })),
 
   beoordeel: (body: { model: string; leerlingcode: string; vak: string; opdracht: string; criteria: Criterium[]; tekst: string }) =>
     verzoek<{ model: string; criteria: CriteriumVoorstel[]; feedback: string; waarschuwingen: string[] }>('/beoordeel', json(body)),

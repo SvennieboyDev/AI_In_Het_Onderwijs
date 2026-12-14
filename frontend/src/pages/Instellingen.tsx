@@ -1,4 +1,4 @@
-import { Download, Upload } from 'lucide-react'
+import { Download, PlugZap, Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Melding, useToast } from '../components/ui'
 import { api, type ModelInfo } from '../lib/api'
@@ -28,6 +28,18 @@ export default function Instellingen() {
       .then(setModellen)
       .catch((e: Error) => setModelFout(e.message))
   }, [])
+
+  const claude = modellen?.find((m) => m.id === 'claude')
+  const [test, setTest] = useState<{ bezig: boolean; ok?: boolean; melding?: string }>({ bezig: false })
+  async function testVerbinding() {
+    setTest({ bezig: true })
+    try {
+      const r = await api.verbinding(instellingen.beoordelingsmodel)
+      setTest({ bezig: false, ok: r.ok, melding: r.melding })
+    } catch (e) {
+      setTest({ bezig: false, ok: false, melding: (e as Error).message })
+    }
+  }
 
   const c = instellingen.cijfer
   const zetCijfer = (w: Partial<typeof c>) => wijzigInstellingen({ cijfer: { ...c, ...w } })
@@ -134,6 +146,25 @@ export default function Instellingen() {
         <div className="raster-2">
           {modelKeuze('lezen')}
           {modelKeuze('beoordelen')}
+        </div>
+        {claude && claude.beschikbaar && (instellingen.leesmodel !== 'claude' || instellingen.beoordelingsmodel !== 'claude') && (
+          <Melding soort="goed">
+            Claude is gekoppeld.{' '}
+            <button className="knop knop-klein" onClick={() => wijzigInstellingen({ leesmodel: 'claude', beoordelingsmodel: 'claude' })}>
+              Claude gebruiken voor lezen en beoordelen
+            </button>
+          </Melding>
+        )}
+        {claude && !claude.beschikbaar && (
+          <Melding>
+            Claude koppelen: maak een API-sleutel aan in de Claude Console en zet die in <code>backend/.env</code>. Herstart daarna de backend. Zie de README.
+          </Melding>
+        )}
+        <div className="rij">
+          <button className="knop" onClick={() => void testVerbinding()} disabled={!modellen || test.bezig}>
+            <PlugZap size={18} aria-hidden /> {test.bezig ? 'Bezig met testen…' : 'Verbinding testen'}
+          </button>
+          {test.melding && <span className={`status ${test.ok ? 'status-goed' : 'status-fout'}`}>{test.melding}</span>}
         </div>
         <p className="zacht klein">API-sleutels staan in backend/.env, nooit hier.</p>
       </section>

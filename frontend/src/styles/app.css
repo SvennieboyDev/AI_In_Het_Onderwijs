@@ -725,3 +725,4 @@ tr.docent-moet .rubric-cel:not(.gekozen) { background: var(--geel-licht); }
 .volgend { justify-self: end; }
 
 .rubric .rechts { text-align: right; }
+.sleepvak-klein { padding: 1.5rem 1rem; }

@@ -32,6 +32,8 @@ from .schemas import (
     RubricVerzoek,
     TranscribeerAntwoord,
     TranscribeerVerzoek,
+    VerbindingAntwoord,
+    VerbindingVerzoek,
 )
 
 # Log nooit de inhoud van leerlingwerk; alleen technische meldingen.
@@ -88,13 +90,31 @@ async def transcribeer(verzoek: TranscribeerVerzoek) -> TranscribeerAntwoord:
         raise _fout(502, str(fout)) from fout
 
 
-@app.post("/api/rubric")
-async def rubric_omzetten(verzoek: RubricVerzoek) -> RubricAntwoord:
-    if not verzoek.tekst.strip():
-        raise _fout(422, "Plak eerst de tekst van de rubric of het antwoordmodel.")
+def _decodeer(afbeeldingen: list[str]) -> list[bytes]:
+    try:
+        return [base64.b64decode(a, validate=True) for a in afbeeldingen]
+    except binascii.Error as fout:
+        raise _fout(422, "Een pagina-afbeelding is beschadigd.") from fout
+
+
+@app.post("/api/verbinding")
+async def verbinding_testen(verzoek: VerbindingVerzoek) -> VerbindingAntwoord:
+    """Proefvraag aan een model, zodat de docent ziet of de API-koppeling werkt."""
     try:
         model = kies_model(verzoek.model, "beoordelen")
-        criteria, waarschuwingen = await model.rubric_omzetten(verzoek.tekst, verzoek.vak)
+        return VerbindingAntwoord(ok=True, melding=await model.test_verbinding())
+    except ModelFout as fout:
+        return VerbindingAntwoord(ok=False, melding=str(fout))
+
+
+@app.post("/api/rubric")
+async def rubric_omzetten(verzoek: RubricVerzoek) -> RubricAntwoord:
+    if not verzoek.tekst.strip() and not verzoek.afbeeldingen:
+        raise _fout(422, "Voeg eerst een rubric toe: als bestand, foto of tekst.")
+    afbeeldingen = _decodeer(verzoek.afbeeldingen)
+    try:
+        model = kies_model(verzoek.model, "beoordelen")
+        criteria, waarschuwingen = await model.rubric_omzetten(verzoek.tekst, verzoek.vak, afbeeldingen)
     except ModelFout as fout:
         raise _fout(502, str(fout)) from fout
     return RubricAntwoord(model=model.id, criteria=criteria, waarschuwingen=waarschuwingen)

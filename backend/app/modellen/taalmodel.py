@@ -45,8 +45,15 @@ class Taalmodel(AIModel):
             opmerking=data.get("opmerking"),
         )
 
-    async def rubric_omzetten(self, tekst: str, vak: str) -> tuple[list[Criterium], list[str]]:
-        data = json_uit_tekst(await self._vraag(prompts.RUBRIC.format(vak=vak, tekst=tekst)))
+    async def test_verbinding(self) -> str:
+        antwoord = await self._vraag("Antwoord met precies één woord: OK")
+        return f"Verbonden. Antwoord van het model: {antwoord.strip()[:40]}"
+
+    async def rubric_omzetten(
+        self, tekst: str, vak: str, afbeeldingen: list[bytes] | None = None
+    ) -> tuple[list[Criterium], list[str]]:
+        inhoud = tekst.strip() or "(De rubric staat op de afbeelding(en).)"
+        data = json_uit_tekst(await self._vraag(prompts.RUBRIC.format(vak=vak, tekst=inhoud), afbeeldingen))
         criteria = []
         for c in data.get("criteria", []):
             for n in c.get("niveaus", []):

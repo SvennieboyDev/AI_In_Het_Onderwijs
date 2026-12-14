@@ -105,26 +105,32 @@ Werkt alleen als Slim app-beheer niets blokkeert. Gebruik de **Opdrachtprompt** 
 Gebruik `python -m venv .venv`, `.venv\Scripts\activate.bat`, `python -m pip install -r requirements.txt` en `python -m uvicorn app.main:app --port 8000`.
 De frontend gaat hetzelfde als hierboven. Je hebt [Python](https://www.python.org/downloads/) en [Node.js](https://nodejs.org/) (LTS) nodig.
 
-## Een echt AI-model aanzetten
+## Claude koppelen (echte AI)
 
-In venster 1 (backend, gestopt met Ctrl+C):
+Zonder koppeling werkt de tool met een *demomodel*: dat leest geen handschrift en beoordeelt niet echt.
 
-```bash
-cd ~/nakijkassistent/backend
-cp .env.voorbeeld .env
-nano .env
-```
+**Let op:** een Claude-abonnement (Pro) geeft geen toegang tot de API. De API is een apart account waarbij je per gebruik betaalt.
 
-Vul `GEMINI_API_KEY` en/of `ANTHROPIC_API_KEY` in en controleer de modelnaam. Opslaan doe je met Ctrl+O en Enter, afsluiten met Ctrl+X.
-Start de backend opnieuw en kies het model bij **Instellingen → AI-modellen**.
+1. **API-sleutel maken.** Log in op de Claude Console (platform.claude.com) met je Claude-account. Voeg bij *Billing* wat tegoed toe (een paar euro is genoeg om te testen) en maak bij *API keys* een sleutel aan. Kopieer hem meteen; je ziet hem maar één keer.
+2. **Sleutel in de backend zetten.** Stop de backend (Ctrl+C) en typ:
+   ```bash
+   cd ~/nakijkassistent/backend
+   cp .env.voorbeeld .env
+   nano .env
+   ```
+   Zet je sleutel achter `ANTHROPIC_API_KEY=` (plakken met de rechtermuisknop). Opslaan: Ctrl+O en Enter. Afsluiten: Ctrl+X.
+3. **Backend opnieuw starten** (`uvicorn app.main:app --port 8000`).
+4. **In de tool:** ga naar *Instellingen → AI-modellen*, klik op *Claude gebruiken voor lezen en beoordelen* en daarna op *Verbinding testen*.
 
-De sleutels staan alleen in de backend en komen nooit in de browser of op GitHub (`.env` staat in `.gitignore`).
-**Let op (AVG):** bij de gratis versie van de Gemini-API mag Google ingestuurde inhoud gebruiken om producten te verbeteren. Gebruik voor echt leerlingwerk een betaald account.
+Het model staat in `CLAUDE_MODEL` (standaard `claude-sonnet-5-5`). De sleutel staat alleen in de backend en komt nooit in de browser of op GitHub (`.env` staat in `.gitignore`).
+Leerlingnamen gaan nooit mee: de AI krijgt alleen codes, en namen in de tekst worden `[NAAM]`.
+
+Gemini werkt op dezelfde manier met `GEMINI_API_KEY`. **Let op (AVG):** bij de gratis versie van de Gemini-API mag Google ingestuurde inhoud gebruiken om producten te verbeteren.
 
 ## Testen
 
 ```bash
-cd ~/nakijkassistent/backend && source .venv/bin/activate && python -m pytest   # 23 tests
+cd ~/nakijkassistent/backend && source .venv/bin/activate && python -m pytest   # 34 tests
 cd ~/nakijkassistent/frontend && npm test                                       # 12 tests
 ```
 

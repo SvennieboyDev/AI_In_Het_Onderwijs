@@ -36,6 +36,9 @@ class DemoModel(AIModel):
     kan_lezen = True
     kan_beoordelen = True
 
+    async def test_verbinding(self) -> str:
+        return "Het demomodel werkt, maar is geen echte AI."
+
     async def transcribeer(self, afbeeldingen: list[bytes], vak: str) -> TranscribeerAntwoord:
         return TranscribeerAntwoord(
             model=self.id,
@@ -44,8 +47,12 @@ class DemoModel(AIModel):
             opmerking="Het demomodel kan geen handschrift lezen. Typ de tekst over, of stel bij Instellingen een leesmodel in.",
         )
 
-    async def rubric_omzetten(self, tekst: str, vak: str) -> tuple[list[Criterium], list[str]]:
+    async def rubric_omzetten(
+        self, tekst: str, vak: str, afbeeldingen: list[bytes] | None = None
+    ) -> tuple[list[Criterium], list[str]]:
         """Herkent regels als 'Inhoud (10 punten)', 'Opbouw: 8' of '- Taalverzorging 4 pt'."""
+        if afbeeldingen and not tekst.strip():
+            return [], ["Het demomodel kan geen foto of scan lezen. Kies Claude bij Instellingen, of plak de rubric als tekst."]
         criteria: list[Criterium] = []
         waarschuwingen: list[str] = []
         for regel in tekst.splitlines():

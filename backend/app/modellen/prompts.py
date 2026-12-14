@@ -17,6 +17,7 @@ Antwoord uitsluitend met JSON in deze vorm:
 
 
 RUBRIC = """Zet de onderstaande rubric of het antwoordmodel voor het vak {vak} om naar criteria met niveaus.
+Staat de rubric (ook) op een afbeelding, lees die dan zorgvuldig, inclusief de puntenverdeling.
 
 Regels:
 - Verzin geen punten. Staan er bij een criterium geen punten, zet dan bij elk niveau "punten": null

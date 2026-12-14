@@ -30,8 +30,15 @@ class AIModel(ABC):
     async def transcribeer(self, afbeeldingen: list[bytes], vak: str) -> TranscribeerAntwoord:
         raise ModelFout(f"{self.naam} kan geen handschrift lezen.")
 
-    async def rubric_omzetten(self, tekst: str, vak: str) -> tuple[list[Criterium], list[str]]:
+    async def rubric_omzetten(
+        self, tekst: str, vak: str, afbeeldingen: list[bytes] | None = None
+    ) -> tuple[list[Criterium], list[str]]:
+        """Zet een rubric (als tekst en/of als foto/scan) om naar criteria met niveaus en punten."""
         raise ModelFout(f"{self.naam} kan geen rubric omzetten.")
+
+    async def test_verbinding(self) -> str:
+        """Kleine proefvraag om te zien of de koppeling werkt. Geeft een korte melding terug."""
+        return "Werkt."
 
     async def beoordeel(self, verzoek: BeoordeelVerzoek, tekst: str) -> tuple[list[CriteriumVoorstel], str]:
         """Geeft (voorstellen per criterium, feedback voor de leerling).

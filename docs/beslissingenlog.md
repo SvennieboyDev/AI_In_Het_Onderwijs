@@ -77,3 +77,13 @@ Uitwerking van ronde 4 (#31-#40) in de echte tool, op basis van het canvas *Naki
 | 44 | Citaten in de tekst zijn **links in de zin**; onzekere woorden krijgen ook binnen een citaat een stippel | Als knop brak een citaat de regel af (bevinding uit de eigen test). Een onzeker woord in een citaat is juist belangrijk om te zien. | Knoppen; onzekere woorden alleen buiten citaten | Ontwerper, tester |
 | 45 | Menu-items blijven *Dashboard, Toetsen, Leerlingen, Instellingen* | Het ontwerp toonde *Overzicht* en *Privacy*; die pagina's bestaan nog niet. De privacy-uitleg staat bij Leerlingen en Instellingen. | Lege pagina's toevoegen | Ontwerper |
 | 46 | Sneltoetsen per scherm: rubric (↑ ↓ Enter, J/K, Shift A, V) en criterium (← →, 1-9, + −, A, X, Esc). Enter in snelzoeken gaat niet meer door naar de pagina eronder | Enter in snelzoeken opende eerst per ongeluk ook een criterium (bevinding uit de eigen test). | – | Tester |
+
+## Ronde 6: bestanden invoeren en Claude koppelen (14 december 2026)
+
+| # | Beslissing | Waarom | Alternatief dat afviel | Rol |
+|---|---|---|---|---|
+| 47 | **Opdracht of toetsvragen uit een bestand** (PDF, Word, tekst of foto). Getypte tekst wordt direct ingevuld; een foto of scan laat het leesmodel overschrijven. De docent controleert de tekst. | De AI krijgt de vragen mee bij het beoordelen. Docenten hebben de toets meestal al als bestand. | Alleen plakken | Docent |
+| 48 | **Rubric uit een bestand of foto**: getypte tekst en afbeeldingen gaan naar het AI-model, dat er criteria met niveaus en punten van maakt. Herkent de AI niets, dan blijft de oude rubric staan. | Een rubric overtypen kost tijd en geeft fouten. De docent controleert het resultaat altijd in de editor. | Rubric altijd handmatig invoeren | Docent |
+| 49 | **Claude via de API** (Messages-API, model `claude-sonnet-5-5` als instelling). Een Claude-abonnement geeft geen API-toegang; daarvoor is een sleutel uit de Claude Console nodig, met tegoed per gebruik. | Het team heeft al een Claude-account; Claude leest afbeeldingen en beoordeelt onderbouwd. | Gemini (blijft beschikbaar als instelling) | Programmeur |
+| 50 | **Verbinding testen** in Instellingen, en foutmeldingen van de API in gewone taal (verkeerde sleutel, geen tegoed, onbekend model, overbelast, geen internet) | Zo ziet de docent meteen wat er mis is, zonder logbestanden te lezen. | Alleen een foutcode tonen | Docent, tester |
+| 51 | De koppeling is getest met een **nep-API** (unit tests en een end-to-end-test van de hele keten); de echte API is nog niet getest omdat er nog geen sleutel is | Er wordt dan niets echt verstuurd en het kost geen tegoed. Na het invullen van de sleutel: *Verbinding testen*. | Wachten met bouwen tot er een sleutel is | Tester |

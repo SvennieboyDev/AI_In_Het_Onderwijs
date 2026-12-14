@@ -79,7 +79,18 @@ class TranscribeerAntwoord(BaseModel):
 class RubricVerzoek(BaseModel):
     model: str = "demo"
     vak: str = "Nederlands"
-    tekst: str
+    tekst: str = ""
+    # Foto's of scans van de rubric (JPEG als base64)
+    afbeeldingen: list[str] = []
+
+
+class VerbindingVerzoek(BaseModel):
+    model: str
+
+
+class VerbindingAntwoord(BaseModel):
+    ok: bool
+    melding: str
 
 
 class RubricAntwoord(BaseModel):
